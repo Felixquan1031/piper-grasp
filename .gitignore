@@ -8,6 +8,5 @@ __pycache__/
 .piper-ui.lock
 Log/
 data/
-results/
 runtime/
 assets/vision_models/*/model.safetensors

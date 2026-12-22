@@ -1,0 +1,44 @@
+{
+  "status": "zero_reached",
+  "profile": "fixed_waypoints",
+  "actual_deg": [
+    0.0,
+    0.051,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "return_joint_deg": [
+    23.679,
+    22.441,
+    -84.788,
+    -3.784,
+    21.368,
+    -2.226
+  ],
+  "return_actual_deg": [
+    23.918,
+    22.471,
+    -84.638,
+    -3.84,
+    21.02,
+    -2.239
+  ],
+  "path1_position_accuracy_checked": false,
+  "gripper_kept_open": false,
+  "gripper_closed": true,
+  "gripper_home": {
+    "target_feedback_mm": -0.6,
+    "settled_feedback_mm": -0.6,
+    "effort_mNm": 150,
+    "elapsed_s": 0.9608434319961816,
+    "transmissions": 4,
+    "empty_gripper": true
+  },
+  "retreat_raise_m": 0.0,
+  "speed_percent": 36,
+  "path_planned": false,
+  "geometry_checked": false,
+  "continuous_home_transition": true
+}

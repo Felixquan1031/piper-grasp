@@ -1,0 +1,105 @@
+board_in_base_translation_rms_mm: 0.8342513537651485
+board_in_base_translation_max_mm: 1.68845056757235
+board_in_base_rotation_rms_deg: 0.15570982459917654
+board_in_base_rotation_max_deg: 0.2643887259348275
+T_base_target_mean:
+- - -0.06426777130584435
+  - -0.004964188257680746
+  - 0.9979203427159515
+  - 0.39211437731746773
+- - -0.9975509159661637
+  - -0.027338412840222065
+  - -0.0643799754461375
+  - 0.10090288682485112
+- - 0.027601152628964176
+  - -0.9996139094762136
+  - -0.003195051679197841
+  - 0.19873705920115955
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+sample_count: 8
+rejected_indices: []
+independent_images: true
+image_hashes:
+- 458e5a9a77669239c2aa117996a9233e2a92c51e09921a2cac1790cdfa2b3813
+- 0dbd09082bfe7def1bae36bedbaf15075d743b4d333d21642c39913d6f3ed663
+- 220061a636acce50568bd3f4bdf00d1d41d6a20bff07512f365170d3a87e8519
+- 0c012d77f5289b6e3c2bdfcfdcdcf145b88f2b83626058df22c377545a7ef382
+- 475072506aeab235de9537c6301bcfeba22df901ca9be2fa4f15d65376b0cc10
+- e7734452d1e7d366631eac6a53668623a4b1469c838f34580fc83b28304554bb
+- 1229e2421ab3a551e7f3f9732f08659ba8642e25d71b2fbd185a0a4fb0446af7
+- 07147e37855728c38211ac1776f2c3c8b868ddec13ee87e4bb3eb4cb06d56561
+source_session: /home/user/Eye in hand/data/validate_factory8_20260911
+training_session: /home/user/Eye in hand/data/calib_factory8_20260911
+mean_reprojection_rms_px: 0.1156459916383028
+max_reprojection_rms_px: 0.1318432092666626
+rigid_motion_consistency:
+  pair_count: 28
+  rotation_angle_difference_median_deg: 0.08540522873908807
+  rotation_angle_difference_rms_deg: 0.11652582155626184
+  rotation_angle_difference_p95_deg: 0.2098496495358989
+  rotation_angle_difference_max_deg: 0.22217215570972115
+multi_axis_motion: true
+motion_singular_values_deg:
+- 35.39369688954903
+- 7.193245439247721
+- 2.887513424677581
+max_relative_rotation_deg: 21.565887169204736
+training_reference_translation_rms_mm: 0.9424247508808649
+training_reference_rotation_rms_deg: 0.18361828506083164
+training_reference_translation_max_mm: 1.9589240974913946
+training_reference_rotation_max_deg: 0.34858188762284137
+target_positions_base_m:
+- - 0.3920930293915684
+  - 0.10091387079045355
+  - 0.19823923835998486
+- - 0.39207553286663943
+  - 0.10020979613180761
+  - 0.19875510529699614
+- - 0.3922037513275246
+  - 0.10113837540150125
+  - 0.19859232087813825
+- - 0.391826813148344
+  - 0.10155977649965063
+  - 0.19804978838208678
+- - 0.3923540168996307
+  - 0.10027962310346833
+  - 0.20028785916356742
+- - 0.39195997601804555
+  - 0.10100230298488438
+  - 0.19935825249377892
+- - 0.39208946478414336
+  - 0.10118690117497037
+  - 0.19835399805563025
+- - 0.39231243410384575
+  - 0.1009324485120727
+  - 0.19825991097909387
+joint_range_deg:
+  min:
+  - -7.145
+  - 9.232
+  - -11.401
+  - -5.048
+  - -36.983
+  - -10.183
+  max:
+  - -3.181
+  - 19.179
+  - -1.526
+  - 5.055
+  - -26.071
+  - 3.77
+limitations: 固定板在本次姿态范围内的一致性；不是外部量具测得的基座绝对精度，也不是抓取验收。
+checks:
+  training_passed: true
+  no_rejected_images: true
+  multi_axis_motion: true
+  translation_rms_le_5mm: true
+  rotation_rms_le_1deg: true
+  relative_rotation_rms_le_2deg: true
+  relative_rotation_median_le_1deg: true
+  training_reference_translation_le_5mm: true
+  training_reference_rotation_le_1deg: true
+accepted: true

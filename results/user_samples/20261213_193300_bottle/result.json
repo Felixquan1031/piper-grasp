@@ -1,0 +1,111 @@
+{
+  "status": "bottle_held_at_transition",
+  "target_deg": [
+    -81.36,
+    44.92,
+    -63.78,
+    3.1,
+    11.29,
+    -9.7
+  ],
+  "actual_deg": [
+    -81.407,
+    44.944,
+    -63.822,
+    3.072,
+    11.269,
+    -9.709
+  ],
+  "automatic_release": false,
+  "automatic_home": false,
+  "state": {
+    "joints_mdeg": [
+      -81407,
+      44944,
+      -63822,
+      3072,
+      11269,
+      -9709
+    ],
+    "timestamps": [
+      1797161673.5578003,
+      1797161673.5572283,
+      1797161673.5538137
+    ],
+    "mode": 1,
+    "arm_status": 0,
+    "move_mode": 1,
+    "teach_status": 0,
+    "motion_status": 0,
+    "error_code": 0,
+    "motors": [
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 52,
+        "motor_temp_c": 44,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 50,
+        "motor_temp_c": 46,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 47,
+        "motor_temp_c": 41,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 48,
+        "motor_temp_c": 38,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 53,
+        "motor_temp_c": 47,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 43,
+        "motor_temp_c": 37,
+        "bus_current_a": 0.0
+      }
+    ]
+  },
+  "gripper": {
+    "opening_mm": 63.3,
+    "effort_nm": -0.302,
+    "enabled": true,
+    "timestamp_s": 1797161673.5780463,
+    "status_code": 64
+  }
+}

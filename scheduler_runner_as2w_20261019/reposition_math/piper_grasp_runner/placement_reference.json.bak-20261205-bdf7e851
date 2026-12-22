@@ -28,7 +28,7 @@
       "offset_application": "q_model_deg = q_feedback_deg + joint_zero_offsets_deg",
       "controller_zero_modified": false
     },
-    "arm_calibration_sha256": "e77fe7ec14b7022166cab66d6d4eb05e27f6f7f0b9f889572cbddf9fba3927e1",
+    "arm_calibration_sha256": "3793f78468cd092b24915137a0a0529f6da486e351b997c9b71d70204fc14249",
     "arm_model_source_sha256": "28637861904affcdf4953fbba891879b1322245851510d9c4e362987b46799a7",
     "bottle_tcp_offset_in_flange_m": [
       0.0,

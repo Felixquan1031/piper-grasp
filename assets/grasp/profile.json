@@ -2,7 +2,7 @@
   "schema_version": 1,
   "profile": "贴纸圆柱罐 · 已验证夹爪安装",
   "camera_serial": "YOUR_CAMERA_SERIAL",
-  "calibration_sha256": "e77fe7ec14b7022166cab66d6d4eb05e27f6f7f0b9f889572cbddf9fba3927e1",
+  "calibration_sha256": "3793f78468cd092b24915137a0a0529f6da486e351b997c9b71d70204fc14249",
   "radius_m": 0.024708,
   "tcp_reference_m": [
     0,

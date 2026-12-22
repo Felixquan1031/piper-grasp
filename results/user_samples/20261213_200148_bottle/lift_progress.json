@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "target_lift_mm": 40.0,
+      "model_displacement_mm": [
+        0.012520813961525157,
+        -0.002962618447344134,
+        39.78439090162333
+      ],
+      "object": {
+        "status": "not_sampled_during_one_shot_execution",
+        "policy": "初始 RGB-D 坐标冻结后不再检测目标；抓取由力矩绝对值大于 0.5 N·m 判定；提起由关节反馈和带瓶碰撞模型约束"
+      },
+      "background": {
+        "status": "not_sampled_during_one_shot_execution"
+      },
+      "continuous_direct_lift": true,
+      "lift_motion_policy": "feedback_synchronized",
+      "mid_motion_vision_feedback": false
+    }
+  ],
+  "requested_lift_mm": 40.0,
+  "continuous_direct_lift": true
+}

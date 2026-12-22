@@ -1,0 +1,12 @@
+{
+  "phase": "return",
+  "samples": 183,
+  "min_camera_to_padded_bottle_mm": 14.476,
+  "min_arm_to_patch_mm": 58.461,
+  "min_padded_bottle_to_patch_mm": 11.932,
+  "min_camera_to_arm_mm": 15.058,
+  "min_mesh_over_table_mm": 125.312,
+  "min_base_plane_z_mm": 80.0,
+  "min_bottle_to_table_mm": 27.755,
+  "end_bottle_to_table_mm": 27.755
+}

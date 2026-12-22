@@ -1,0 +1,39 @@
+{
+  "status": "torque_threshold_grasped",
+  "step": 46,
+  "close_motion": "incremental",
+  "target_rate_feedback_mm_s": null,
+  "target_feedback_mm": 62.45,
+  "closing_target_feedback_mm": 61.0,
+  "opening_feedback_mm": 63.2,
+  "median_opening_feedback_mm": 63.2,
+  "confirmed_abs_effort_nm": 0.512,
+  "median_abs_effort_nm": 0.512,
+  "grasp_success_torque_nm": 0.5,
+  "threshold_comparison": "strictly_greater_than",
+  "trigger_sample": {
+    "opening_mm": 63.2,
+    "effort_nm": -0.512,
+    "enabled": true,
+    "timestamp_s": 1797163439.9666598,
+    "status_code": 64
+  },
+  "samples": [
+    {
+      "opening_mm": 63.2,
+      "effort_nm": -0.512,
+      "enabled": true,
+      "timestamp_s": 1797163439.9666598,
+      "status_code": 64
+    }
+  ],
+  "hold_effort_mNm": 500,
+  "hard_instantaneous_effort_nm": 0.75,
+  "force_trip_consecutive_samples": 3,
+  "confirmation": "absolute_torque_threshold",
+  "visual_confirmation": false,
+  "continuous_close": true,
+  "independent_left_right_force_sensors": false,
+  "operator_confirmed_target": false,
+  "elapsed_s": 12.554658170000039
+}

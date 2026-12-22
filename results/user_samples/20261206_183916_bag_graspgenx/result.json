@@ -1,0 +1,214 @@
+{
+  "status": "bag_pick_transfer_release_verified",
+  "lift": {
+    "status": "lift_endpoint_verified",
+    "target_lift_m": 0.04,
+    "position_verified": true,
+    "visual_lift_verification": false,
+    "gripper_hold_feedback_required": true,
+    "position_feedback_source": "settled_joint_feedback",
+    "measured_tcp_lift_m": 0.040199977261404576,
+    "actual_joint_deg": [
+      -1.954,
+      98.159,
+      -139.766,
+      11.819,
+      36.806,
+      -51.012
+    ]
+  },
+  "transfer_hold": {
+    "status": "commanded",
+    "phase": "after_lift_before_image_1",
+    "effort_mNm": 250,
+    "previous_close_effort_mNm": 150,
+    "target_feedback_mm": 0.0,
+    "preload_feedback_mm": 0.75,
+    "initial_gripper": {
+      "opening_mm": 0.4,
+      "effort_nm": -0.024,
+      "enabled": true,
+      "timestamp_s": 1796553582.2866204,
+      "status_code": 64
+    },
+    "keep_until": "image_2_release",
+    "extra_stability_wait_s": 0.0
+  },
+  "placement_return": {
+    "status": "path1_motion_completed",
+    "profile": "reverse_recorded_placement_feedback",
+    "source_file": "placement_outbound_path.json",
+    "target_deg": [
+      23.725,
+      22.427,
+      -84.794,
+      -3.832,
+      21.188,
+      -2.232
+    ],
+    "position_accuracy_checked": false,
+    "geometry_checked": false,
+    "intermediate_arrival_checks": false,
+    "continuous_home_transition": true,
+    "speed_percent": 36,
+    "actual_deg": [
+      24.15,
+      22.445,
+      -84.505,
+      -3.859,
+      20.995,
+      -2.153
+    ],
+    "elapsed_s": 9.682062080129981
+  },
+  "sequence": [
+    "grasp",
+    "lift",
+    "image_1",
+    "above_release",
+    "image_2",
+    "open",
+    "return_image_1",
+    "home",
+    "close_empty_gripper"
+  ],
+  "released_opening_feedback_mm": 84.4,
+  "physical_release_visually_verified": false,
+  "home": {
+    "status": "zero_reached",
+    "profile": "fixed_waypoints",
+    "actual_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "return_joint_deg": [
+      23.725,
+      22.427,
+      -84.794,
+      -3.832,
+      21.188,
+      -2.232
+    ],
+    "return_actual_deg": [
+      24.15,
+      22.445,
+      -84.505,
+      -3.859,
+      20.995,
+      -2.153
+    ],
+    "path1_position_accuracy_checked": false,
+    "gripper_kept_open": false,
+    "gripper_closed": true,
+    "gripper_home": {
+      "target_feedback_mm": -0.6,
+      "settled_feedback_mm": -0.7,
+      "effort_mNm": 150,
+      "elapsed_s": 1.0094955109525472,
+      "transmissions": 4,
+      "empty_gripper": true
+    },
+    "retreat_raise_m": 0.0,
+    "speed_percent": 36,
+    "path_planned": false,
+    "geometry_checked": false,
+    "continuous_home_transition": true
+  },
+  "post_lift_path_planned": true,
+  "post_lift_geometry_checked": true,
+  "state": {
+    "joints_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timestamps": [
+      1796553613.841119,
+      1796553613.8403609,
+      1796553613.8419714
+    ],
+    "mode": 1,
+    "arm_status": 0,
+    "move_mode": 1,
+    "teach_status": 0,
+    "motion_status": 0,
+    "error_code": 0,
+    "motors": [
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 44,
+        "motor_temp_c": 36,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 44,
+        "motor_temp_c": 37,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 47,
+        "motor_temp_c": 41,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 49,
+        "motor_temp_c": 38,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 51,
+        "motor_temp_c": 46,
+        "bus_current_a": 0.0
+      },
+      {
+        "enabled": true,
+        "fault": false,
+        "fault_reasons": [],
+        "status_code": 64,
+        "voltage_v": 23.0,
+        "driver_temp_c": 44,
+        "motor_temp_c": 37,
+        "bus_current_a": 0.0
+      }
+    ]
+  },
+  "gripper": {
+    "opening_mm": -0.8,
+    "effort_nm": -0.019,
+    "enabled": true,
+    "timestamp_s": 1796553613.8412654,
+    "status_code": 64
+  },
+  "warnings": []
+}

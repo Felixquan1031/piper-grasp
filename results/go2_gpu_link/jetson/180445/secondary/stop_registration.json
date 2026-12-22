@@ -1,0 +1,106 @@
+[
+  {
+    "matched_points": 113,
+    "median_error_mm": 2.097275132225517,
+    "p90_error_mm": 2.509900749881253,
+    "median_bias_xyz_mm": [
+      -0.41857017530162743,
+      1.445545816789351,
+      1.4238161275026973
+    ],
+    "centered_median_mm": 0.2753943601472691,
+    "centered_p90_mm": 0.6293456210889814,
+    "feature_bounds_px": [
+      386.2000732421875,
+      287.0426940917969,
+      554.4353637695312,
+      506.16070556640625
+    ],
+    "passed": true,
+    "tracking_method": "sift",
+    "depth_filter": {
+      "patch_span_limit_mm": 10.0,
+      "input_points": 115,
+      "rejected_points": 2,
+      "policy": "双帧 5x5 深度窗口均至少 15 个有效像素，窗口深度跨度不超过上限"
+    }
+  },
+  {
+    "matched_points": 111,
+    "median_error_mm": 2.075291106180668,
+    "p90_error_mm": 2.5569047144992867,
+    "median_bias_xyz_mm": [
+      -0.4733222917569016,
+      1.3886516629924017,
+      1.4568010401869724
+    ],
+    "centered_median_mm": 0.24053233306087005,
+    "centered_p90_mm": 0.6735534974127699,
+    "feature_bounds_px": [
+      380.6246032714844,
+      287.0167236328125,
+      554.6358032226562,
+      505.9512939453125
+    ],
+    "passed": true,
+    "tracking_method": "sift",
+    "depth_filter": {
+      "patch_span_limit_mm": 10.0,
+      "input_points": 114,
+      "rejected_points": 3,
+      "policy": "双帧 5x5 深度窗口均至少 15 个有效像素，窗口深度跨度不超过上限"
+    }
+  },
+  {
+    "matched_points": 116,
+    "median_error_mm": 2.017008800609383,
+    "p90_error_mm": 2.4940792814228674,
+    "median_bias_xyz_mm": [
+      -0.39766855271876345,
+      1.3882482360381698,
+      1.4015396138759018
+    ],
+    "centered_median_mm": 0.32430755946515805,
+    "centered_p90_mm": 0.6973512692965851,
+    "feature_bounds_px": [
+      382.4802551269531,
+      287.1382751464844,
+      554.59326171875,
+      506.18878173828125
+    ],
+    "passed": true,
+    "tracking_method": "sift",
+    "depth_filter": {
+      "patch_span_limit_mm": 10.0,
+      "input_points": 117,
+      "rejected_points": 1,
+      "policy": "双帧 5x5 深度窗口均至少 15 个有效像素，窗口深度跨度不超过上限"
+    }
+  },
+  {
+    "matched_points": 116,
+    "median_error_mm": 2.017790537189862,
+    "p90_error_mm": 2.5144480824386397,
+    "median_bias_xyz_mm": [
+      -0.39521660207459886,
+      1.3883041917241434,
+      1.4093102774151989
+    ],
+    "centered_median_mm": 0.2972567345667911,
+    "centered_p90_mm": 0.713565192075085,
+    "feature_bounds_px": [
+      382.4802551269531,
+      287.1382751464844,
+      554.59326171875,
+      506.18878173828125
+    ],
+    "passed": true,
+    "tracking_method": "sift",
+    "depth_filter": {
+      "patch_span_limit_mm": 10.0,
+      "input_points": 117,
+      "rejected_points": 1,
+      "policy": "双帧 5x5 深度窗口均至少 15 个有效像素，窗口深度跨度不超过上限"
+    }
+  }
+]

@@ -1,0 +1,302 @@
+schema_version: 2
+accepted: true
+usage: localization_only
+status: independently_validated
+robot_model:
+  kind: piper_dh_zero_offsets_v1
+  dh_is_offset: 0
+  joint_zero_offsets_deg:
+  - 0.0
+  - 20.580206435205547
+  - -4.2776497525485455
+  - -1.1046499781670442
+  - 23.962094560816688
+  - 0.0
+  offset_application: q_model_deg = q_feedback_deg + joint_zero_offsets_deg
+  controller_zero_modified: false
+source_session: /home/user/Eye in hand/data/calib_factory8_20260911
+source_image_hashes:
+- c6a6d2bf66a6601efa85de168adce7a5cbbeddc5f612a7d6a6a35c3d4292bcec
+- c38f76b91f44007b59a496a411977715ec92292a4027f54491e20a4cb45bd220
+- 1081dbc8b32a67cc3f301905bc3c9cf50041a5bc5b7eaf8327227fba60b5aabb
+- 34f311347425d483d86c72fd5e38aafad9fda6e894ad6cd50e064f3a992420cf
+- b7c8d5e666609d16b6545c808f167c3426efb70f026d8b7c035664b074af06a4
+- 3924639c88c1b6b14179738b56773e22f43b51bfdd7e79a54768a4415e45cc45
+- eed121d007a37cec772cda13b0dd453a996a1357eaab54d1ec64834f34c17f80
+- d9c21ea1743b0833138de8d7bc17db895a3868cb3b5f4e884fe18dfaed00d60f
+- 6c2750f84b5c3dc26b1ab2dd821a191cac9a6236bea169da2b6bdd266b248330
+- a84ae2bdf14e1205d6572448bfb1cde63fd1913f623ce62aeba501a50933437f
+- 0ae9abca850c833d3e68a88add14c909bcdd9c4072e3c9b4af8b9f20f3351e4a
+- 29932470b250f2264da81b8b673eed0fd9293d1c1767633a3da93080690a9d3b
+- 918b2eb6a474f9686b48801b2015187f5738574e97f47564b09ea27c09689043
+- 1372eb5b238f20e6022fb954d753f3a59dbdff2a4972882acedad354b659391c
+- 1d9d99b6925ce1da4fdad384c2c17ea86bec4ff26a315755bde9dc688390b22a
+- 1581ee0c7a67f4323568504fcdea4a1a2b69846dd106fa30af97705ef11ec777
+- c11a58a2b67323e3780fd75ea34337d21e003ad7da4eaebb5b2e081e7b76648e
+- b8c532ce4f48ea3cfb72402e2a39e920041c2005668809ce754d57e9d5196f0d
+board:
+  squares_x: 12
+  squares_y: 9
+  square_length_m: 0.015
+  marker_length_m: 0.011
+  dictionary: DICT_4X4_100
+  min_charuco_corners: 20
+camera_matrix:
+- - 410.0702209472656
+  - 0.0
+  - 422.5442810058594
+- - 0.0
+  - 410.1741027832031
+  - 265.53338623046875
+- - 0.0
+  - 0.0
+  - 1.0
+distortion:
+- -1.004847526550293
+- 0.39352598786354065
+- -0.00012015867832815275
+- -0.0001848643587436527
+- 0.00010828010272234678
+- -0.9840379953384399
+- 0.36433228850364685
+- 0.011603089980781078
+intrinsic_rms_px: null
+sample_count: 18
+kinematic_train_count: 12
+kinematic_holdout_count: 6
+holdout_note: K/D fixed from session camera calibration; not fitted on source images.
+intrinsics_source: factory_rational_8
+T_gripper_camera:
+- - 0.012440659420835276
+  - 0.966203515552244
+  - 0.25748008957521296
+  - -0.06169540921812061
+- - -0.9998328648836216
+  - 0.00857013582548738
+  - 0.01614915076846911
+  - 0.010739910764048273
+- - 0.013396726905659878
+  - -0.2576379616951229
+  - 0.966148647156222
+  - 0.054598081881626286
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+T_camera_gripper:
+- - 0.012440659420835276
+  - -0.9998328648836216
+  - 0.013396726905659878
+  - 0.010774211729183525
+- - 0.966203515552244
+  - 0.00857013582548738
+  - -0.2576379616951229
+  - 0.07358481731442656
+- - 0.25748008957521296
+  - 0.01614915076846911
+  - 0.966148647156222
+  - -0.03703796389356528
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+T_base_target_train:
+- - -0.06479634823485694
+  - -0.006554435439701967
+  - 0.99787698271455
+  - 0.39229043497059285
+- - -0.997506299900953
+  - -0.02760813361857753
+  - -0.06495361896006419
+  - 0.1007193395994241
+- - 0.027975255375734975
+  - -0.9995973340971684
+  - -0.004749184403332968
+  - 0.1983799832867828
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+mean_reprojection_rms_px: 0.11428537550899717
+fitting_passed: true
+training:
+  board_in_base_translation_rms_mm: 0.7160498285960237
+  board_in_base_translation_max_mm: 1.3836811199913837
+  board_in_base_rotation_rms_deg: 0.1443987437154414
+  board_in_base_rotation_max_deg: 0.2886859701764254
+  T_base_target_mean:
+  - - -0.06479634832745979
+    - -0.0065544345398280135
+    - 0.9978769827144474
+    - 0.3922904349705627
+  - - -0.9975062998857898
+    - -0.02760813400356127
+    - -0.06495361902928676
+    - 0.10071933959942804
+  - - 0.027975255701902235
+    - -0.9995973340924356
+    - -0.004749183478101604
+    - 0.19837998328663456
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  rigid_motion_consistency:
+    pair_count: 66
+    rotation_angle_difference_median_deg: 0.08107147996510111
+    rotation_angle_difference_rms_deg: 0.1086214259076112
+    rotation_angle_difference_p95_deg: 0.19237591243331753
+    rotation_angle_difference_max_deg: 0.30298853159801453
+  reference_translation_rms_mm: 0.7160498285960238
+  reference_rotation_rms_deg: 0.14439874371543024
+kinematic_holdout:
+  board_in_base_translation_rms_mm: 0.6414343446918298
+  board_in_base_translation_max_mm: 0.966150087577211
+  board_in_base_rotation_rms_deg: 0.18943954719445752
+  board_in_base_rotation_max_deg: 0.25211630624209014
+  T_base_target_mean:
+  - - -0.06524806663690524
+    - -0.007154412608655014
+    - 0.9978434266859559
+    - 0.39232932771335066
+  - - -0.9975180467730947
+    - -0.026053945920338772
+    - -0.06541359387749612
+    - 0.10047488415342097
+  - - 0.026465754516655948
+    - -0.999634936505425
+    - -0.005436686091629783
+    - 0.1983420052578283
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  rigid_motion_consistency:
+    pair_count: 15
+    rotation_angle_difference_median_deg: 0.09474743872247693
+    rotation_angle_difference_rms_deg: 0.12353936344565032
+    rotation_angle_difference_p95_deg: 0.20769847110193904
+    rotation_angle_difference_max_deg: 0.21834419697275465
+  reference_translation_rms_mm: 0.6885865666372806
+  reference_rotation_rms_deg: 0.21364815723071084
+independent_validation:
+  board_in_base_translation_rms_mm: 0.8342513537651485
+  board_in_base_translation_max_mm: 1.68845056757235
+  board_in_base_rotation_rms_deg: 0.15570982459917654
+  board_in_base_rotation_max_deg: 0.2643887259348275
+  T_base_target_mean:
+  - - -0.06426777130584435
+    - -0.004964188257680746
+    - 0.9979203427159515
+    - 0.39211437731746773
+  - - -0.9975509159661637
+    - -0.027338412840222065
+    - -0.0643799754461375
+    - 0.10090288682485112
+  - - 0.027601152628964176
+    - -0.9996139094762136
+    - -0.003195051679197841
+    - 0.19873705920115955
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  sample_count: 8
+  rejected_indices: []
+  independent_images: true
+  image_hashes:
+  - 458e5a9a77669239c2aa117996a9233e2a92c51e09921a2cac1790cdfa2b3813
+  - 0dbd09082bfe7def1bae36bedbaf15075d743b4d333d21642c39913d6f3ed663
+  - 220061a636acce50568bd3f4bdf00d1d41d6a20bff07512f365170d3a87e8519
+  - 0c012d77f5289b6e3c2bdfcfdcdcf145b88f2b83626058df22c377545a7ef382
+  - 475072506aeab235de9537c6301bcfeba22df901ca9be2fa4f15d65376b0cc10
+  - e7734452d1e7d366631eac6a53668623a4b1469c838f34580fc83b28304554bb
+  - 1229e2421ab3a551e7f3f9732f08659ba8642e25d71b2fbd185a0a4fb0446af7
+  - 07147e37855728c38211ac1776f2c3c8b868ddec13ee87e4bb3eb4cb06d56561
+  source_session: /home/user/Eye in hand/data/validate_factory8_20260911
+  training_session: /home/user/Eye in hand/data/calib_factory8_20260911
+  mean_reprojection_rms_px: 0.1156459916383028
+  max_reprojection_rms_px: 0.1318432092666626
+  rigid_motion_consistency:
+    pair_count: 28
+    rotation_angle_difference_median_deg: 0.08540522873908807
+    rotation_angle_difference_rms_deg: 0.11652582155626184
+    rotation_angle_difference_p95_deg: 0.2098496495358989
+    rotation_angle_difference_max_deg: 0.22217215570972115
+  multi_axis_motion: true
+  motion_singular_values_deg:
+  - 35.39369688954903
+  - 7.193245439247721
+  - 2.887513424677581
+  max_relative_rotation_deg: 21.565887169204736
+  training_reference_translation_rms_mm: 0.9424247508808649
+  training_reference_rotation_rms_deg: 0.18361828506083164
+  training_reference_translation_max_mm: 1.9589240974913946
+  training_reference_rotation_max_deg: 0.34858188762284137
+  target_positions_base_m:
+  - - 0.3920930293915684
+    - 0.10091387079045355
+    - 0.19823923835998486
+  - - 0.39207553286663943
+    - 0.10020979613180761
+    - 0.19875510529699614
+  - - 0.3922037513275246
+    - 0.10113837540150125
+    - 0.19859232087813825
+  - - 0.391826813148344
+    - 0.10155977649965063
+    - 0.19804978838208678
+  - - 0.3923540168996307
+    - 0.10027962310346833
+    - 0.20028785916356742
+  - - 0.39195997601804555
+    - 0.10100230298488438
+    - 0.19935825249377892
+  - - 0.39208946478414336
+    - 0.10118690117497037
+    - 0.19835399805563025
+  - - 0.39231243410384575
+    - 0.1009324485120727
+    - 0.19825991097909387
+  joint_range_deg:
+    min:
+    - -7.145
+    - 9.232
+    - -11.401
+    - -5.048
+    - -36.983
+    - -10.183
+    max:
+    - -3.181
+    - 19.179
+    - -1.526
+    - 5.055
+    - -26.071
+    - 3.77
+  limitations: 固定板在本次姿态范围内的一致性；不是外部量具测得的基座绝对精度，也不是抓取验收。
+  checks:
+    training_passed: true
+    no_rejected_images: true
+    multi_axis_motion: true
+    translation_rms_le_5mm: true
+    rotation_rms_le_1deg: true
+    relative_rotation_rms_le_2deg: true
+    relative_rotation_median_le_1deg: true
+    training_reference_translation_le_5mm: true
+    training_reference_rotation_le_1deg: true
+  accepted: true
+created_at: '2026-09-11T18:32:58+08:00'
+camera_resolution_px:
+- 848
+- 530
+capture_fps: 10
+controller_zero_modified_by_this_run: false
+convention: T_A_B maps coordinates from frame B to frame A
+application: p_base = T_base_gripper_corrected(q_feedback) @ T_gripper_camera @ p_camera
+replaces: /home/user/Eye in hand/results/archive_before_factory8_20260911/eye_in_hand.yaml
+grasp_validated: false
+limitations:
+- 只验证本次采集姿态范围内的固定板一致性，未测定基座绝对定位精度。
+- robot_model 的关节偏置为软件拟合值，没有写入机械臂零点。
+- 必须配套使用完整厂家内参与畸变、手眼矩阵及修正运动学，不能混用旧参数。
+- TCP、夹爪开口与大范围抓取轨迹尚未完成实物验收。

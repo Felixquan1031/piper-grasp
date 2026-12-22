@@ -1,0 +1,11 @@
+{
+  "trials": 30,
+  "successes": 30,
+  "failures": 0,
+  "unscored_recordings": 12,
+  "success_rate_percent": 100.0,
+  "offline_only": true,
+  "can_tx_counter_before": 35938,
+  "can_tx_counter_after": 35938,
+  "can_tx_counter_delta": 0
+}

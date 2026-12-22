@@ -1,0 +1,120 @@
+{
+  "proposal": {
+    "generator": "graspgenx",
+    "branch": "bottle_prior",
+    "score": 0.8937363028526306,
+    "model_index": 389,
+    "symmetric_roll": false
+  },
+  "model_s": 0.6321064908988774,
+  "checks": [
+    {
+      "phase": "pregrasp",
+      "samples": 326,
+      "min_camera_to_padded_bottle_mm": 56.703,
+      "min_camera_to_measured_bottle_mm": 59.761,
+      "min_arm_to_patch_mm": null,
+      "min_padded_bottle_to_patch_mm": null,
+      "min_camera_to_arm_mm": 18.661,
+      "min_mesh_over_table_mm": 110.777,
+      "min_base_plane_z_mm": 80.0,
+      "opening_m": 0.0689,
+      "reused_samples": 0
+    },
+    {
+      "phase": "pregrasp",
+      "samples": 326,
+      "min_camera_to_padded_bottle_mm": 56.703,
+      "min_camera_to_measured_bottle_mm": 59.761,
+      "min_arm_to_patch_mm": null,
+      "min_padded_bottle_to_patch_mm": null,
+      "min_camera_to_arm_mm": 18.854,
+      "min_mesh_over_table_mm": 110.775,
+      "min_base_plane_z_mm": 80.0,
+      "opening_m": 0.06945000000000001,
+      "reused_samples": 0
+    },
+    {
+      "phase": "pregrasp",
+      "samples": 326,
+      "min_camera_to_padded_bottle_mm": 56.703,
+      "min_camera_to_measured_bottle_mm": 59.761,
+      "min_arm_to_patch_mm": null,
+      "min_padded_bottle_to_patch_mm": null,
+      "min_camera_to_arm_mm": 19.049,
+      "min_mesh_over_table_mm": 110.772,
+      "min_base_plane_z_mm": 80.0,
+      "opening_m": 0.07,
+      "reused_samples": 0
+    }
+  ],
+  "rejected": [],
+  "tails": {
+    "pregrasp": [
+      {
+        "phase": "pregrasp",
+        "samples": 325,
+        "min_camera_to_padded_bottle_mm": 56.703,
+        "min_camera_to_measured_bottle_mm": 59.761,
+        "min_arm_to_patch_mm": null,
+        "min_padded_bottle_to_patch_mm": null,
+        "min_camera_to_arm_mm": 18.661,
+        "min_mesh_over_table_mm": 110.777,
+        "min_base_plane_z_mm": 80.0
+      },
+      {
+        "phase": "pregrasp",
+        "samples": 325,
+        "min_camera_to_padded_bottle_mm": 56.703,
+        "min_camera_to_measured_bottle_mm": 59.761,
+        "min_arm_to_patch_mm": null,
+        "min_padded_bottle_to_patch_mm": null,
+        "min_camera_to_arm_mm": 18.854,
+        "min_mesh_over_table_mm": 110.775,
+        "min_base_plane_z_mm": 80.0
+      },
+      {
+        "phase": "pregrasp",
+        "samples": 325,
+        "min_camera_to_padded_bottle_mm": 56.703,
+        "min_camera_to_measured_bottle_mm": 59.761,
+        "min_arm_to_patch_mm": null,
+        "min_padded_bottle_to_patch_mm": null,
+        "min_camera_to_arm_mm": 19.049,
+        "min_mesh_over_table_mm": 110.772,
+        "min_base_plane_z_mm": 80.0
+      }
+    ]
+  },
+  "review_sha256": "97f5b3a7ca8f2faee10141794564a21a73f8cd5c2d73c42831d2f4ffca7706a7",
+  "view_selection": {
+    "reachable": 159,
+    "selected": {
+      "index": 192,
+      "proposal": {
+        "generator": "graspgenx",
+        "branch": "bottle_prior",
+        "score": 0.8937363028526306,
+        "model_index": 389,
+        "symmetric_roll": false
+      },
+      "eye_m": [
+        0.16410091970845248,
+        -0.4555979306114204,
+        0.40633286704349686
+      ],
+      "visible_contacts": [
+        false,
+        false
+      ],
+      "expected_coverage": 1.0,
+      "upright": true,
+      "score": 1.1123018028741443
+    },
+    "planned_eye_m": [
+      0.1641009745940901,
+      -0.45559786872706853,
+      0.40633279713785175
+    ]
+  }
+}
