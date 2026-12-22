@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=aobi
+Comment=奥比中光相机实时预览小窗口
+Exec="/home/user/Eye in hand/aobi"
+TryExec=/home/user/Eye in hand/.venv/bin/python
+Path=/home/user/Eye in hand
+Icon=/home/user/Eye in hand/assets/aobi.svg
+Terminal=false
+StartupNotify=false
+StartupWMClass=aobi
+Categories=Graphics;Photography;
+Keywords=aobi;Orbbec;相机;预览;

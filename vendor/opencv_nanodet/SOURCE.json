@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/opencv/opencv_zoo",
+  "commit": "47534e27c9851bb1128ccc0102f1145e27f23f98",
+  "sha256": {
+    "nanodet.py": "5ba84922eaefdc48d0066cffdfb721d0d434c5f3b92213563161e00da26cea1b",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "718e15301612de9735d478c573bf876aaa3551912b2c693bd9275a9d4a4d85d0",
+    "object_detection_nanodet_2022nov.onnx": "4b82da9944b88577175ee23a459dce2e26e6e4be573def65b1055dc2d9720186"
+  }
+}

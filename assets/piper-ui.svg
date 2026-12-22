@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="25" fill="#172b45"/>
+  <g fill="none" stroke="#55d6cb" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 91V67L64 37 88 53"/>
+    <path d="M83 62l13-16 9 7m-9-7 5-9" stroke-width="6"/>
+  </g>
+  <g fill="#e9f3ff"><circle cx="37" cy="67" r="8"/><circle cx="64" cy="37" r="8"/></g>
+  <path d="M23 96h33" stroke="#e9f3ff" stroke-width="8" stroke-linecap="round"/>
+  <text x="84" y="105" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#e9f3ff">PiPER</text>
+</svg>

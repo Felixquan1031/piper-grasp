@@ -1,0 +1,159 @@
+{
+  "bag_perception": "whole-bag",
+  "check_handle_link_collision": false,
+  "check_bag_body_robot_collision": false,
+  "warn_on_camera_handle_clearance": true,
+  "smooth_motion_transitions": true,
+  "bag_approach_joint_velocity_limit_deg_s": 18.0,
+  "bag_approach_feedback_budget_deg": 1.5,
+  "actual_max_opening_m": 0.07,
+  "open_feedback_mm": 85.4,
+  "open_motion_min_feedback_mm": 83.0,
+  "closed_feedback_mm": -0.6,
+  "opening_margin_m": 0.012,
+  "close_effort_mNm": 150,
+  "hold_effort_mNm": 150,
+  "lift_m": 0.04,
+  "hold_seconds": 3.0,
+  "tracking_pause_deg": 2.0,
+  "tracking_resume_deg": 1.0,
+  "grasp_standoff_m": 0.0,
+  "planning_camera_clearance_m": 0.008,
+  "joint_limit_margin_deg": 0.5,
+  "approach_j5_max_deg": 50.0,
+  "tcp_m": [
+    0.0,
+    0.0027,
+    0.12
+  ],
+  "provenance": "2026-10-11 基于瓶子流程移植：观察位按用户指定；放置标点、40 mm 抬升、返回与回零沿用瓶子副本；提手几何、柔性袋身碰撞及低力矩闭爪复用现有 gbag 实现。2026-12-05 二轮备用朝向取自侧视位规划通过的第 9、15、27、29 组。2026-12-06 带袋转运的正 Y 桌面侧沿依据 135412 实机日志的两个 RGB-D 观察位，采用保守的 0.20 m 加原有边缘余量。",
+  "contact_min_nm": 0.09,
+  "contact_max_nm": 0.18,
+  "force_limit_nm": 0.265,
+  "close_instant_force_limit_nm": 0.35,
+  "close_force_trip_samples": 3,
+  "carry_force_limit_nm": 0.3,
+  "minimum_contact_feedback_mm": 1.0,
+  "handle_insert_m": 0.006,
+  "body_margin_m": 0.012,
+  "swing_margin_m": 0.025,
+  "check_gripper_base_swing_margin": false,
+  "maximum_sag_m": 0.015,
+  "hang_settle_deg": 30,
+  "observe_j5_deg": -36.0,
+  "close_timeout_s": 45.0,
+  "close_mode": "direct",
+  "visual_lift_verification": false,
+  "recheck_target_before_grasp": false,
+  "transfer_joint_rad": [
+    0.41805871573020176,
+    0.3904127003786116,
+    -1.4782415165616374,
+    -0.06607816548050531,
+    0.3677059668101654,
+    -0.03883357585687383
+  ],
+  "release_joint_rad": [
+    1.5437262700964647,
+    2.0274268189941727,
+    -2.3149000000901587,
+    -0.010332349171806431,
+    0.3325550356749995,
+    0.31866221482912466
+  ],
+  "fixed_j1_command_deg": 23.953,
+  "fixed_j1_allowed_error_deg": 1.5,
+  "table_plane": {
+    "normal": [
+      -0.05467958598386234,
+      0.022552471452675422,
+      0.998249231859464
+    ],
+    "offset": 0.015559821471416926,
+    "rms_mm": 1.3566919328010336,
+    "points": 1207,
+    "source": "20260914_152244_gbag completed-demo RGB-D plane; fixed robot/table setup"
+  },
+  "table_workspace": {
+    "rear_edge_x_m": -0.15,
+    "edge_margin_m": 0.015,
+    "basis": "user_confirmed_base_at_rear_edge",
+    "description": "用户确认释放点位于桌外且基座在桌沿。后沿保守设在基座后方15cm，并外扩1.5cm；前方和两侧不裁剪。此为布置假设，非RGB-D实测边界。"
+  },
+  "close_start_effort_mNm": 150,
+  "grasp_target_feedback_mm": 0.7,
+  "observe_speed_percent": 18,
+  "approach_speed_percent": 18,
+  "lift_speed_percent": 18,
+  "transfer_speed_percent": 18,
+  "release_speed_percent": 18,
+  "retreat_speed_percent": 18,
+  "observe_joint_deg": [0.0, 0.0, -50.09, 0.0, 38.021, 0.0],
+  "observe_view_note": "2026-12-06 恢复抓袋观察位原顺序，角度单位为度。",
+  "second_observe_joint_deg": [2.594, 2.182, -63.202, -0.683, 45.826, 3.384],
+  "placement": {
+    "approach_joint_deg": [
+      23.953,
+      22.369,
+      -84.697,
+      -3.786,
+      21.068,
+      -2.225
+    ],
+    "release_joint_deg": [
+      88.449,
+      116.163,
+      -132.634,
+      -0.592,
+      19.054,
+      18.258
+    ],
+    "retreat_joint_deg": [
+      23.953,
+      22.369,
+      -84.697,
+      -3.786,
+      21.068,
+      -2.225
+    ],
+    "source": "2026-10-11 路径1及返回标点沿用原配置；2026-10-13 路径2按用户给定J1–J6角度更新，J3=-169.225°，单位为度。"
+  },
+  "bag_transfer": {
+    "profile": "fixed_waypoints",
+    "table_side_edge_y_m": 0.20,
+    "hold_effort_mNm": 250,
+    "hold_preload_feedback_mm": 0.75,
+    "return_home_after_release": true,
+    "close_gripper_after_home": true,
+    "speed_percent": 18,
+    "home_speed_percent": 36
+  },
+  "planning_max_grasp_candidates": 6,
+  "planning_local_orientation_fallbacks": 8,
+  "planning_extended_orientation_fallbacks": 4,
+  "second_round_base_approach_rotations": [
+    [
+      [-0.3560703526, 0.2716624413, 0.8940992238],
+      [0.8511679604, 0.4891641085, 0.190345943],
+      [-0.3856514062, 0.8288051598, -0.4054072027]
+    ],
+    [
+      [-0.2479837073, 0.3631119721, 0.8981390631],
+      [0.8377931091, 0.5458844532, 0.010624035],
+      [-0.486422437, 0.7550893057, -0.4395831585]
+    ],
+    [
+      [-0.0868253386, 0.2269878923, 0.9700195139],
+      [0.6681701174, 0.7354846543, -0.112298787],
+      [-0.7389249318, 0.6383876722, -0.2155252309]
+    ],
+    [
+      [-0.273716069, 0.2243163321, 0.9352869596],
+      [0.789062778, 0.6084028349, 0.0850054292],
+      [-0.5499631315, 0.7612674784, -0.3435293005]
+    ]
+  ],
+  "second_round_base_grasp_adjustments_m": [[-0.004, 0.003], [0.004, 0.003]],
+  "transfer_max_detour_candidates_per_grasp": 12,
+  "adaptive_second_view": false
+}

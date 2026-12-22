@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PiPER 视觉抓取
+Comment=实时 RGB-D 识别、低速接近、夹持与 5 mm 提起验证
+Exec=/bin/bash "/home/user/Eye in hand/scripts/grasp_desktop.sh"
+TryExec=/home/user/Eye in hand/.venv/bin/python
+Path=/home/user/Eye in hand
+Icon=/home/user/Eye in hand/assets/grasp/icon.svg
+Terminal=false
+StartupNotify=false
+Categories=Science;Robotics;
+Keywords=PiPER;抓取;相机;机械臂;

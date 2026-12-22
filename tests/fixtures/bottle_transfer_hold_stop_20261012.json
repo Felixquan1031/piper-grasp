@@ -1,0 +1,1114 @@
+{
+  "source_run": "20261012_102538_bottle",
+  "files": {
+    "ERROR.json": {
+      "error": "转运保持准备期间关节离开原停位，未推进释放路径",
+      "time": 1791772008.052458,
+      "image": "error_frame.png",
+      "image_timestamp_s": 1791772007.9628596
+    },
+    "contact.json": {
+      "status": "torque_threshold_grasped",
+      "step": 47,
+      "target_feedback_mm": 62.55,
+      "closing_target_feedback_mm": 61.4,
+      "opening_feedback_mm": 63.3,
+      "median_opening_feedback_mm": 63.3,
+      "confirmed_abs_effort_nm": 0.501,
+      "median_abs_effort_nm": 0.501,
+      "grasp_success_torque_nm": 0.5,
+      "threshold_comparison": "strictly_greater_than",
+      "trigger_sample": {
+        "opening_mm": 63.3,
+        "effort_nm": -0.501,
+        "enabled": true,
+        "timestamp_s": 1791772003.6365798,
+        "status_code": 64
+      },
+      "samples": [
+        {
+          "opening_mm": 63.3,
+          "effort_nm": -0.501,
+          "enabled": true,
+          "timestamp_s": 1791772003.6365798,
+          "status_code": 64
+        }
+      ],
+      "hold_effort_mNm": 500,
+      "hard_instantaneous_effort_nm": 0.75,
+      "confirmation": "absolute_torque_threshold",
+      "visual_confirmation": false,
+      "continuous_close": true,
+      "independent_left_right_force_sensors": false,
+      "operator_confirmed_target": false,
+      "elapsed_s": 7.347957480000332
+    },
+    "geometry.json": {
+      "bottom_center_m": [
+        0.4657825547282611,
+        0.2289379053334273,
+        0.011888547234591498
+      ],
+      "axis": [
+        -0.08234566593093583,
+        0.030317207406685875,
+        0.9961425893101101
+      ],
+      "height_m": 0.17659263897752195,
+      "radius_m": 0.02796081865680794,
+      "table": {
+        "normal": [
+          -0.06749744165549024,
+          0.016677339054903234,
+          0.9975800527937653
+        ],
+        "offset": 0.01573036651996439,
+        "rms_mm": 1.3197768738105886,
+        "points": 1702,
+        "candidate_points": 3000,
+        "inlier_fraction": 0.5673333333333334,
+        "support_spans_m": [
+          0.3148807154479528,
+          0.646127098708541
+        ],
+        "ransac_trials": 2000
+      }
+    },
+    "lift_plan.json": {
+      "start_deg": [
+        26.337,
+        92.425,
+        -51.102,
+        0.0,
+        -56.621,
+        -3.463
+      ],
+      "lift_deg": [
+        26.337000000000003,
+        86.64074912814326,
+        -53.91077556143852,
+        -0.35711463543074423,
+        -48.0300789341572,
+        -3.0583060386453003
+      ],
+      "waypoints": [
+        {
+          "name": "raise_clearance",
+          "joint_deg": [
+            26.337,
+            86.64074912814326,
+            -51.102,
+            0.0,
+            -56.621,
+            -3.463
+          ],
+          "minimum_support_clearance_m": -0.0015960663595553817
+        },
+        {
+          "name": "align_lift",
+          "joint_deg": [
+            26.337000000000003,
+            86.64074912814326,
+            -53.91077556143852,
+            -0.35711463543074423,
+            -48.0300789341572,
+            -3.0583060386453003
+          ],
+          "minimum_support_clearance_m": 0.009403933640444619
+        }
+      ],
+      "T_flange_object": [
+        [
+          -0.34685256205213927,
+          -0.19164853418923775,
+          -0.918130785640577,
+          0.09208567315666658
+        ],
+        [
+          -0.4785323898383175,
+          0.8780663282078499,
+          -0.002505023595306818,
+          0.002896447895283656
+        ],
+        [
+          0.80665981186216,
+          0.4384864451846841,
+          -0.3962695866651938,
+          0.1680623466583872
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "initial_support_clearance_m": -0.0005960663595553818,
+      "second_leg_minimum_support_clearance_m": 0.019880126698510903,
+      "policy": "先单独抬动 J2 离桌，再调整其余关节；检查倾斜瓶底及异步关节包络"
+    },
+    "lift_progress.json": {
+      "steps": [
+        {
+          "target_lift_mm": 40.0,
+          "model_displacement_mm": [
+            -0.040789835312360356,
+            0.029759071851070962,
+            40.048945375742385
+          ],
+          "object": {
+            "status": "not_sampled_during_one_shot_execution",
+            "policy": "初始 RGB-D 坐标冻结后不再检测目标；抓取由力矩绝对值大于 0.5 N·m 判定；提起由关节反馈和带瓶碰撞模型约束"
+          },
+          "background": {
+            "status": "not_sampled_during_one_shot_execution"
+          },
+          "continuous_direct_lift": false,
+          "lift_motion_policy": "j2_clearance_then_wrist_alignment",
+          "mid_motion_vision_feedback": false
+        }
+      ],
+      "requested_lift_mm": 40.0,
+      "continuous_direct_lift": false
+    },
+    "transfer_plan.json": {
+      "profile": "fixed_waypoints",
+      "start_deg": [
+        26.337,
+        86.625,
+        -53.923,
+        -0.431,
+        -47.951,
+        -2.978
+      ],
+      "release_deg": [
+        -148.069,
+        149.0,
+        -134.824,
+        -1.961,
+        29.111,
+        13.121
+      ],
+      "waypoints": [
+        {
+          "name": "image_1",
+          "coordinated": true,
+          "joint_deg": [
+            -126.907,
+            36.264,
+            -76.449,
+            -1.559,
+            6.1,
+            -4.36
+          ],
+          "execution_profile": "single_endpoint_then_check"
+        },
+        {
+          "name": "image_2_release",
+          "coordinated": true,
+          "joint_deg": [
+            -148.069,
+            149.0,
+            -134.824,
+            -1.961,
+            29.111,
+            13.121
+          ],
+          "execution_profile": "single_endpoint_then_check"
+        }
+      ],
+      "home_plan": {
+        "profile": "fixed_waypoints",
+        "start_deg": [
+          -148.069,
+          149.0,
+          -134.824,
+          -1.961,
+          29.111,
+          13.121
+        ],
+        "waypoints": [
+          {
+            "name": "return_image_1",
+            "coordinated": true,
+            "joint_deg": [
+              -126.907,
+              36.264,
+              -76.449,
+              -1.559,
+              6.1,
+              -4.36
+            ],
+            "execution_profile": "single_endpoint_then_check",
+            "speed_percent": 18
+          },
+          {
+            "name": "direct_home",
+            "coordinated": true,
+            "joint_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "execution_profile": "single_endpoint_then_check",
+            "speed_percent": 18
+          }
+        ],
+        "target_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "speed_percent": 18,
+        "retreat_joint_deg": [
+          -126.907,
+          36.264,
+          -76.449,
+          -1.559,
+          6.1,
+          -4.36
+        ],
+        "retreat_raise_m": 0.0,
+        "object_attached_after_release": false,
+        "path_planned": false,
+        "samples_checked": 0,
+        "geometry_checked": false,
+        "scope": "user_fixed_endpoints_joint_and_gripper_feedback"
+      },
+      "automatic_home": true,
+      "automatic_retreat": true,
+      "post_lift_path_planned": false,
+      "samples_checked": 0,
+      "geometry_checked": false,
+      "scope": "user_fixed_endpoints_joint_and_gripper_feedback"
+    },
+    "transfer_hold_command.json": {
+      "time": 1791772005.8851764,
+      "phase": "transfer_bounded_hold",
+      "previous_target_feedback_mm": 62.55,
+      "target_feedback_mm": 62.85,
+      "effort_mNm": 400,
+      "preload_feedback_mm": 0.75,
+      "initial_gripper": {
+        "opening_mm": 63.6,
+        "effort_nm": -0.305,
+        "enabled": true,
+        "timestamp_s": 1791772005.881603,
+        "status_code": 64
+      }
+    },
+    "stop_hold.json": {
+      "time": 1791772008.0518618,
+      "arm_hold_sent": true,
+      "gripper_hold_sent": true
+    },
+    "transfer_hold.jsonl": [
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.305,
+        "enabled": true,
+        "timestamp_s": 1791772005.881603,
+        "status_code": 64,
+        "time": 1791772005.8852978,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.431,
+          -47.951,
+          -2.978
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.5,
+        "effort_nm": -0.211,
+        "enabled": true,
+        "timestamp_s": 1791772005.931588,
+        "status_code": 64,
+        "time": 1791772005.9354942,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.431,
+          -47.951,
+          -2.978
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.25,
+        "enabled": true,
+        "timestamp_s": 1791772005.981607,
+        "status_code": 64,
+        "time": 1791772005.9857502,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.431,
+          -47.951,
+          -2.978
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.255,
+        "enabled": true,
+        "timestamp_s": 1791772006.03162,
+        "status_code": 64,
+        "time": 1791772006.0361667,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.431,
+          -47.951,
+          -2.978
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.241,
+        "enabled": true,
+        "timestamp_s": 1791772006.0815945,
+        "status_code": 64,
+        "time": 1791772006.0864527,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.431,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.216,
+        "enabled": true,
+        "timestamp_s": 1791772006.1316183,
+        "status_code": 64,
+        "time": 1791772006.1368017,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.431,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.243,
+        "enabled": true,
+        "timestamp_s": 1791772006.1866171,
+        "status_code": 64,
+        "time": 1791772006.1873038,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.431,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.232,
+        "enabled": true,
+        "timestamp_s": 1791772006.23663,
+        "status_code": 64,
+        "time": 1791772006.2377095,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.235,
+        "enabled": true,
+        "timestamp_s": 1791772006.2866156,
+        "status_code": 64,
+        "time": 1791772006.2880504,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.252,
+        "enabled": true,
+        "timestamp_s": 1791772006.33661,
+        "status_code": 64,
+        "time": 1791772006.3382416,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.219,
+        "enabled": true,
+        "timestamp_s": 1791772006.3866262,
+        "status_code": 64,
+        "time": 1791772006.3885853,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.241,
+        "enabled": true,
+        "timestamp_s": 1791772006.4367974,
+        "status_code": 64,
+        "time": 1791772006.43886,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.248,
+        "enabled": true,
+        "timestamp_s": 1791772006.4866216,
+        "status_code": 64,
+        "time": 1791772006.4891717,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.221,
+        "enabled": true,
+        "timestamp_s": 1791772006.5366304,
+        "status_code": 64,
+        "time": 1791772006.539534,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.244,
+        "enabled": true,
+        "timestamp_s": 1791772006.5866284,
+        "status_code": 64,
+        "time": 1791772006.590057,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.229,
+        "enabled": true,
+        "timestamp_s": 1791772006.6366246,
+        "status_code": 64,
+        "time": 1791772006.6404567,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.221,
+        "enabled": true,
+        "timestamp_s": 1791772006.686609,
+        "status_code": 64,
+        "time": 1791772006.6907616,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.227,
+        "enabled": true,
+        "timestamp_s": 1791772006.7366211,
+        "status_code": 64,
+        "time": 1791772006.7411652,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.233,
+        "enabled": true,
+        "timestamp_s": 1791772006.79162,
+        "status_code": 64,
+        "time": 1791772006.7924206,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.225,
+        "enabled": true,
+        "timestamp_s": 1791772006.8416286,
+        "status_code": 64,
+        "time": 1791772006.842762,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -47.951,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.229,
+        "enabled": true,
+        "timestamp_s": 1791772006.8916361,
+        "status_code": 64,
+        "time": 1791772006.8930316,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.222,
+        "enabled": true,
+        "timestamp_s": 1791772006.9416265,
+        "status_code": 64,
+        "time": 1791772006.9432864,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.245,
+        "enabled": true,
+        "timestamp_s": 1791772006.991622,
+        "status_code": 64,
+        "time": 1791772006.9935422,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.222,
+        "enabled": true,
+        "timestamp_s": 1791772007.0416315,
+        "status_code": 64,
+        "time": 1791772007.0439758,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.225,
+        "enabled": true,
+        "timestamp_s": 1791772007.091635,
+        "status_code": 64,
+        "time": 1791772007.094335,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.235,
+        "enabled": true,
+        "timestamp_s": 1791772007.1416168,
+        "status_code": 64,
+        "time": 1791772007.1445801,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.086
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.24,
+        "enabled": true,
+        "timestamp_s": 1791772007.1916258,
+        "status_code": 64,
+        "time": 1791772007.1949315,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -2.977
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.227,
+        "enabled": true,
+        "timestamp_s": 1791772007.2416341,
+        "status_code": 64,
+        "time": 1791772007.2453082,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -2.977
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.225,
+        "enabled": true,
+        "timestamp_s": 1791772007.291621,
+        "status_code": 64,
+        "time": 1791772007.2955616,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.236,
+        "enabled": true,
+        "timestamp_s": 1791772007.341623,
+        "status_code": 64,
+        "time": 1791772007.3459442,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.7,
+        "effort_nm": -0.257,
+        "enabled": true,
+        "timestamp_s": 1791772007.3916335,
+        "status_code": 64,
+        "time": 1791772007.3963437,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.237,
+        "enabled": true,
+        "timestamp_s": 1791772007.446627,
+        "status_code": 64,
+        "time": 1791772007.4468725,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.236,
+        "enabled": true,
+        "timestamp_s": 1791772007.496662,
+        "status_code": 64,
+        "time": 1791772007.497853,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.249,
+        "enabled": true,
+        "timestamp_s": 1791772007.5466738,
+        "status_code": 64,
+        "time": 1791772007.5482626,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.247,
+        "enabled": true,
+        "timestamp_s": 1791772007.5966306,
+        "status_code": 64,
+        "time": 1791772007.5986636,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.225,
+        "enabled": true,
+        "timestamp_s": 1791772007.646651,
+        "status_code": 64,
+        "time": 1791772007.649072,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.7,
+        "effort_nm": -0.249,
+        "enabled": true,
+        "timestamp_s": 1791772007.6966443,
+        "status_code": 64,
+        "time": 1791772007.6994672,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.245,
+        "enabled": true,
+        "timestamp_s": 1791772007.7466562,
+        "status_code": 64,
+        "time": 1791772007.7498581,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.247,
+        "enabled": true,
+        "timestamp_s": 1791772007.7966492,
+        "status_code": 64,
+        "time": 1791772007.8001697,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.241,
+        "enabled": true,
+        "timestamp_s": 1791772007.84665,
+        "status_code": 64,
+        "time": 1791772007.8504896,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.235,
+        "enabled": true,
+        "timestamp_s": 1791772007.8966606,
+        "status_code": 64,
+        "time": 1791772007.9009223,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.7,
+        "effort_nm": -0.225,
+        "enabled": true,
+        "timestamp_s": 1791772007.9466498,
+        "status_code": 64,
+        "time": 1791772007.951298,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      },
+      {
+        "opening_mm": 63.6,
+        "effort_nm": -0.238,
+        "enabled": true,
+        "timestamp_s": 1791772007.9966362,
+        "status_code": 64,
+        "time": 1791772008.0016215,
+        "actual_deg": [
+          26.337,
+          86.625,
+          -53.923,
+          -0.33,
+          -48.001,
+          -3.107
+        ],
+        "target_feedback_mm": 62.85,
+        "effort_mNm": 400
+      }
+    ],
+    "can_transmit.jsonl": [
+      {
+        "time": 1791772008.0519898,
+        "can_id": "0x155",
+        "data": "000066e100015261",
+        "sdk_result": "SEND_MESSAGE_SUCCESS (100016)"
+      },
+      {
+        "time": 1791772008.052024,
+        "can_id": "0x156",
+        "data": "ffff2d5d00000000",
+        "sdk_result": "SEND_MESSAGE_SUCCESS (100016)"
+      },
+      {
+        "time": 1791772008.0520532,
+        "can_id": "0x157",
+        "data": "ffff447ffffff3dd",
+        "sdk_result": "SEND_MESSAGE_SUCCESS (100016)"
+      },
+      {
+        "time": 1791772008.0520995,
+        "can_id": "0x159",
+        "data": "0000f87000640100",
+        "sdk_result": "SEND_MESSAGE_SUCCESS (100016)"
+      }
+    ]
+  }
+}

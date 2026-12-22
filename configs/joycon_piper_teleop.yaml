@@ -1,0 +1,55 @@
+# Joy-Con -> PiPER teleoperation defaults.
+# All Cartesian lengths are metres; PiPER SDK unit conversion is handled by
+# scripts/joycon_piper_teleop.py.  Start with the preview command before using
+# --execute --confirm-risk.
+
+robot:
+  can_interface: can0
+  # Stream endpoint targets through the SDK's native MOVE_P / EndPoseCtrl.
+  control_backend: cartesian
+  # Controller speed; per-cycle target limits below also affect actual motion.
+  # The initial zero-pose preparation is separately capped at 5 percent.
+  speed_percent: 18
+
+teleop:
+  device: right
+  rate_hz: 50
+  # Full calibrated stick deflection or R: 0.1 m/s requested translation.
+  linear_speed_m_s: 0.1
+
+  # Hold this button to enable streaming.  Releasing it pauses the PiPER plan.
+  # On a right Joy-Con, sr/sl are the small side buttons; x exits the loop.
+  deadman_button: sr
+  stop_button: x
+
+  # Optional application bounds. Disabled: no extra XYZ box, Euler-angle box,
+  # or upstream Joy-Con position clipping. Robot faults and SR pause remain.
+  workspace_enabled: false
+  # Retained only as an opt-in example; used when workspace_enabled is true.
+  workspace_m:
+    # The lower bound also contains the project's verified preflight pose
+    # (about x=0.034 m); adjust all six limits after the first preview.
+    x: [0.02, 0.40]
+    y: [-0.20, 0.20]
+    z: [0.08, 0.50]
+
+  # Optional Euler bounds, centred on startup, with equivalent branches handled.
+  orientation_half_range_deg: [35.0, 35.0, 45.0]
+
+  # Maximum target change per 50 Hz cycle, relative to the last sent target.
+  # Orientation uses true rotation
+  # distance; the smallest max_step_deg value is the angular step cap.
+  max_step_m: [0.003, 0.003, 0.003]
+  max_step_deg: [2.0, 2.0, 2.0]
+
+  # Keep false until arm motion and axis directions have been verified.  The
+  # PiPER opening values must be replaced with values measured on your gripper.
+  gripper:
+    enabled: false
+    open_mm: 60.0
+    closed_mm: 15.0
+    effort_nm: 0.3
+
+  # Sign corrections can be changed after the dry-run axis check.
+  direction_reverse: [1, 1, 1]
+  euler_reverse: [1, 1, 1]

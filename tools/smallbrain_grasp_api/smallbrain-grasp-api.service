@@ -1,0 +1,15 @@
+[Unit]
+Description=Smallbrain PiPER grasp submission API
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/user/Eye in hand
+EnvironmentFile=/home/user/.config/piper-smallbrain-grasp-api/service.env
+ExecStart="/home/user/Eye in hand/scheduler_runner_as2w_20261019/.venv/bin/python" -B -m tools.smallbrain_grasp_api.launcher --host 192.0.2.10 --port 8896 --public-base-url https://192.0.2.10:8896 --runner-cert /home/user/.config/piper-grasp-runner-as2w/server.crt --cert /home/user/.config/piper-grasp-runner-as2w/server.crt --key /home/user/.config/piper-grasp-runner-as2w/server.key
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,34 @@
+schema_version: 1
+
+objects:
+  takeout_bag:
+    aliases: ["外卖袋", "takeout_bag", "bag"]
+    mode: 1
+    adapter: gbag3
+    perception: dino_sam_handle
+    base_task_config: "../../examples/piper_samples/gbag3_config.json"
+    motion_speeds_percent:
+      home: 30
+      observe: 30
+      approach: 20
+      lift: 20
+      transfer: 25
+      release: 20
+      retreat: 30
+    cycle:
+      auto_enable_arm: true
+      planning_timeout_s: 120
+      no_planning_timeout: true
+      experimental_handle_base_contact: true
+      headless: true
+
+  bottle:
+    aliases: ["饮料瓶", "瓶子", "bottle"]
+    mode: 2
+    adapter: bottle
+    perception: dino_sam_bottle
+    base_task_config: "../../examples/piper_samples/config.json"
+    cycle:
+      auto_enable_arm: true
+      planning_timeout_s: 120
+      headless: true

@@ -1,0 +1,5 @@
+# Install into .venv-act; the hardware runtime .venv does not need these.
+lerobot==0.4.4
+torch==2.7.1
+torchvision==0.22.1
+torchcodec==0.3.0

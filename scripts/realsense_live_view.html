@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealSense D435i · 实时相机</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0c1420; color: #e6edf6; }
+  body { margin: 0 auto; padding: 28px; max-width: 1440px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  h1 { font-size: 25px; margin: 0 0 8px; }
+  p { color: #9cacc2; line-height: 1.6; }
+  #status { color: #ffc67b; }
+  #status.live { color: #72e2b6; }
+  #details { font-variant-numeric: tabular-nums; min-height: 25px; }
+  .labels { display: grid; grid-template-columns: 1fr 1fr; padding: 15px 0; gap: 12px; }
+  .labels span { color: #9cacc2; font-size: 13px; }
+  .viewer { background: #050a10; border: 1px solid #29374a; border-radius: 14px; overflow: hidden; min-height: 200px; }
+  img { width: 100%; display: block; aspect-ratio: 8 / 3; object-fit: contain; }
+  button { background: #25364d; color: #e6edf6; padding: 10px 18px; border: 1px solid #40536c; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  button:disabled { opacity: .5; cursor: default; }
+  footer { color: #8294ad; font-size: 13px; margin-top: 20px; line-height: 1.8; }
+</style>
+<header>
+  <div><h1>RealSense D435i · 实时相机</h1><div id="status" role="status">正在连接相机…</div></div>
+  <button id="stop">停止相机</button>
+</header>
+<p id="details">等待第一帧 RGB-D 数据</p>
+<div class="labels"><div>彩色画面 <span>RGB</span></div><div>深度伪彩 <span>近处暖色 / 远处冷色 · 0.2–10 m</span></div></div>
+<div class="viewer"><img id="video" src="/stream.mjpg" alt="RealSense 实时彩色与深度画面"></div>
+<footer>仅在本机显示，不上传、不录制。深度为原始视角，未与 RGB 对齐；无效深度显示为黑色。<br>此预览独立于 Orbbec 和机械臂，不发送任何运动指令。</footer>
+<script>
+  const statusLabel = document.querySelector('#status');
+  const details = document.querySelector('#details');
+  const video = document.querySelector('#video');
+  const stopButton = document.querySelector('#stop');
+  let stopped = false;
+  let polling = false;
+  async function refresh() {
+    if (stopped || polling) return;
+    polling = true;
+    try {
+      const response = await fetch('/status', {cache: 'no-store', signal: AbortSignal.timeout(2500)});
+      if (!response.ok) throw new Error('服务不可用');
+      const state = await response.json();
+      statusLabel.className = state.ok ? 'live' : '';
+      statusLabel.textContent = state.ok ? '● 实时传输中' : '画面中断：' + (state.error || '等待新帧');
+      video.style.visibility = state.ok ? 'visible' : 'hidden';
+      const metadata = state.metadata;
+      if (metadata.serial) {
+        details.textContent = `${metadata.resolution.join(' × ')} · ${state.fps.toFixed(1)} FPS · USB ${metadata.usb} · 帧 ${state.frame_count} · 数据新鲜度 ${Math.round(state.age_s * 1000)} ms · S/N ${metadata.serial}`;
+      }
+    } catch (error) {
+      statusLabel.className = '';
+      statusLabel.textContent = '预览服务连接中断，请检查相机或重新启动';
+      video.style.visibility = 'hidden';
+    } finally {
+      polling = false;
+    }
+  }
+  video.addEventListener('error', () => {
+    if (!stopped) setTimeout(() => { if (!stopped) video.src = '/stream.mjpg?t=' + Date.now(); }, 1500);
+  });
+  stopButton.addEventListener('click', async () => {
+    stopButton.disabled = true;
+    try {
+      const response = await fetch('/stop', {method: 'POST', signal: AbortSignal.timeout(2500)});
+      if (!response.ok) throw new Error('停止失败');
+      stopped = true;
+      video.removeAttribute('src');
+      video.style.visibility = 'hidden';
+      statusLabel.className = '';
+      statusLabel.textContent = '相机已停止，USB 资源已释放';
+      details.textContent = '重新运行启动命令即可恢复预览';
+    } catch (error) {
+      statusLabel.textContent = '停止请求失败，请重试或终止预览进程';
+      stopButton.disabled = false;
+    }
+  });
+  refresh();
+  setInterval(refresh, 500);
+</script>
+</html>

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+script_path="$(readlink -f "${BASH_SOURCE[0]}")"
+project_dir="$(dirname "$script_path")"
+cd "$project_dir"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+exec "$project_dir/.venv/bin/python" "$project_dir/examples/piper_samples/gbag2.py" "$@"

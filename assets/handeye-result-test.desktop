@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=手眼标定结果测试
+Comment=复核已保存的独立验证数据，不移动机械臂
+Exec=bash "/home/user/Eye in hand/scripts/test_handeye_result.sh"
+Icon=/home/user/Eye in hand/assets/piper-ui.svg
+Terminal=true
+Categories=Education;Science;

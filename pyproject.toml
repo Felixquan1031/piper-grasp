@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piper-eye-in-hand"
+version = "0.1.0"
+description = "PiPER + Orbbec Gemini 305g eye-in-hand calibration and pick/place toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.23,<3",
+  "scipy>=1.9",
+  "PyYAML>=6",
+  "opencv-contrib-python>=4.8,<5",
+  "Pillow>=9",
+]
+
+[project.optional-dependencies]
+grasp = [
+  "python-fcl>=0.7,<0.8",
+  "trimesh>=4,<6",
+]
+hardware = [
+  "python-can>=4.3.1",
+  "piper-sdk>=0.1.9",
+  "pyorbbecsdk2>=2.0.10",
+]
+realsense = ["pyrealsense2>=2.59,<3"]
+leader = ["pyserial==3.5", "feetech-servo-sdk==1.0.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+eih-tool = "eye_in_hand_toolkit.cli:main"
+eth-tool = "eye_in_hand_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,56 @@
+# 所有长度进入算法后统一使用米；PiPER SDK 边界处负责换算 0.001 mm。
+robot:
+  can_interface: can0
+  # 本机实测：控制器末端反馈与 SDK 的无 2° 偏置模型一致。
+  dh_is_offset: 0
+  feedback_samples: 8
+  feedback_interval_s: 0.02
+
+camera:
+  expected_model: "Gemini 305g"
+  frame_timeout_ms: 1000
+  depth_median_window_px: 7
+
+board:
+  # 实物板：calib.io 9x12，Checker 15 mm，Marker 11 mm，ArUco 4x4。
+  # 照片实测识别到 marker 0..53，因此 DICT_4X4_100 足够且完全匹配。
+  squares_x: 12
+  squares_y: 9
+  square_length_m: 0.015
+  marker_length_m: 0.011
+  dictionary: DICT_4X4_100
+  min_charuco_corners: 20
+
+calibration:
+  min_samples: 12
+  recommended_samples: 20
+  max_reprojection_error_px: 1.5
+  # 305g 当前 SDK 畸变参数会破坏 ArUco/ChArUco 插值；利用整组姿态重估彩色内参。
+  refine_color_intrinsics: true
+  # 刚体质量门槛。任一项超限时结果会标记 accepted: false，禁止用于 pick。
+  max_pair_rotation_rms_deg: 2.0
+  max_pair_rotation_median_deg: 1.0
+  max_board_translation_rms_mm: 5.0
+  max_board_rotation_rms_deg: 1.0
+
+# T_gripper_tcp：从 PiPER J6/末端反馈坐标系到夹爪工具中心点 TCP。
+# 下面 145 mm 仅来自 PiPER 官方 TCP 示例，必须按你的夹爪实测后再允许真机抓取。
+tool:
+  translation_m: [0.0, 0.0, 0.145]
+  rotation_xyz_deg: [0.0, 0.0, 0.0]
+  confirmed: false
+
+pick_place:
+  # 顶视抓取时 TCP 姿态；不同安装方式差异很大，故不提供危险的通用默认值。
+  tcp_orientation_xyz_deg: null
+  place_tcp_pose: null  # [x_m, y_m, z_m, rx_deg, ry_deg, rz_deg]
+  hover_m: 0.08
+  grasp_z_offset_m: 0.0
+  speed_percent: 20
+  gripper_open_mm: 60.0
+  gripper_closed_mm: 15.0
+  gripper_effort_nm: 1.0
+  workspace_m:
+    x: [0.10, 0.45]
+    y: [-0.30, 0.30]
+    z: [0.02, 0.45]

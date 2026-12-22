@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PiPER 上位机
+Name[en]=PiPER Robot Control
+Comment=打开 PiPER SDK Tools 机械臂控制界面
+Exec=/bin/bash "/home/user/Eye in hand/scripts/piper_ui.sh"
+TryExec=/home/user/miniforge3/envs/piper_sdk_ui/bin/python
+Path=/home/user/Piper_sdk_ui
+Icon=/home/user/Eye in hand/assets/piper-ui.svg
+Terminal=false
+StartupNotify=false
+Categories=Development;
+Keywords=PiPER;Robot;机械臂;上位机;

@@ -1,0 +1,14 @@
+[Unit]
+Description=Smallbrain PiPER read-only Tool discovery
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/user/Eye in hand
+ExecStart="/home/user/Eye in hand/scheduler_runner_as2w_20261019/.venv/bin/python" -B -m tools.smallbrain_grasp_api.discovery --host 192.0.2.10 --port 8897 --api-base-url https://192.0.2.10:8896
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "$(dirname "$0")/examples/piper_samples/gbag.sh" "$@"

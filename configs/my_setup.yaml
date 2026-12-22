@@ -1,0 +1,63 @@
+# 所有长度进入算法后统一使用米；PiPER SDK 边界处负责换算 0.001 mm。
+robot:
+  can_interface: can0
+  # 2026-09-11 本机静止位姿核验：offset=0 与末端反馈相差约 0.002 mm；offset=1 约 9.951 mm。
+  dh_is_offset: 0
+  feedback_samples: 8
+  feedback_interval_s: 0.02
+
+camera:
+  expected_model: "Gemini 305g"
+  frame_timeout_ms: 1000
+  depth_median_window_px: 7
+
+board:
+  # 实物板：calib.io 9x12，Checker 15 mm，Marker 11 mm，ArUco 4x4。
+  # 照片实测识别到 marker 0..53，因此 DICT_4X4_100 足够且完全匹配。
+  squares_x: 12
+  squares_y: 9
+  square_length_m: 0.015
+  marker_length_m: 0.011
+  dictionary: DICT_4X4_100
+  min_charuco_corners: 20
+
+calibration:
+  min_samples: 12
+  recommended_samples: 20
+  max_reprojection_error_px: 1.5
+  # 保留厂家完整 8 参数有理畸变模型；小范围手眼姿态不足以可靠重估相机内参。
+  refine_color_intrinsics: false
+  # 刚体质量门槛。任一项超限时结果会标记 accepted: false，禁止用于 pick。
+  max_pair_rotation_rms_deg: 2.0
+  max_pair_rotation_median_deg: 1.0
+  max_board_translation_rms_mm: 5.0
+  max_board_rotation_rms_deg: 1.0
+
+# T_gripper_tcp：从 PiPER J6/末端反馈坐标系到夹爪工具中心点 TCP。
+# 2026-09-14 使用固定热熔枪金属尖端，在 32/35/40 度三种俯角下完成非接触复核。
+# 指尖 TCP 光学拟合为 [-0.94, 3.10, 144.24] mm；姿态间重复 RMS 0.69 mm。
+# 抓取中心定义为指尖后方 25 mm。拟合值与既有 [0, 2.7, 120] mm 相差 1.27 mm，
+# 未超过当前手眼/深度综合不确定度，因此保留既有标称值，避免写入亚毫米测量噪声。
+tool:
+  translation_m: [0.0, 0.0027, 0.120]
+  rotation_xyz_deg: [0.0, 0.0, 0.0]
+  confirmed: true
+  reference_point: gripper_grasp_center_25mm_behind_fingertip
+  geometry_source: official_sdk_145mm_tip_plus_fixed_nozzle_multi_pose_check
+  verification_status: fixed_nozzle_position_validated_20260914
+  verification_report: results/tcp_validation_20260914/report.json
+
+pick_place:
+  # 顶视抓取时 TCP 姿态；不同安装方式差异很大，故不提供危险的通用默认值。
+  tcp_orientation_xyz_deg: null
+  place_tcp_pose: null  # [x_m, y_m, z_m, rx_deg, ry_deg, rz_deg]
+  hover_m: 0.08
+  grasp_z_offset_m: 0.0
+  speed_percent: 20
+  gripper_open_mm: 60.0
+  gripper_closed_mm: 15.0
+  gripper_effort_nm: 1.0
+  workspace_m:
+    x: [0.10, 0.45]
+    y: [-0.30, 0.30]
+    z: [0.02, 0.45]

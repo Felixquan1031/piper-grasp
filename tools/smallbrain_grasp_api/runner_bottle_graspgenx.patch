@@ -1,0 +1,84 @@
+--- a/scheduler_runner_as2w_20261019/runner.py
++++ b/scheduler_runner_as2w_20261019/runner.py
+@@ -31,7 +31,7 @@
+         super().__init__(message); self.code=code
+ 
+ 
+-def action_argv(project, action, params):
++def action_argv(project, action, params, *, deferred=False):
+     if action not in SUCCESS:raise RequestError('INVALID_ACTION','机械臂动作无效')
+     if not isinstance(params,dict):raise RequestError('INVALID_PARAMS','params 必须是对象')
+     allowed={'headless','speed_percent','planning_timeout_s'}
+@@ -53,10 +53,21 @@
+         if not (params.get('empty_gripper_confirmed') is True and params.get('workspace_clear_confirmed') is True):
+             raise RequestError('HOME_CONFIRMATION_REQUIRED','回零前须确认空夹爪和运动区域清空')
+         return ['bash',str(project/'examples/piper_samples/0'),'--execute','--auto-enable','--speed','18']
++    if action=='grasp_bottle' and not deferred and 'placement' not in params:
++        # The ordinary Tool call must execute the operator's actual entry and
++        # approved arguments. cwd is set to project by execute().
++        return ['./graspgenx-pick','--execute','--auto-observe',
++                '--planning-timeout','120','--speed','18',
++                '--approach-speed-factor','1.0','--gripper-close-mode','fast','--no-view']
+     script='bottle_pick.py' if action=='grasp_bottle' else 'bag_pick.py'
+-    return [str(project/'.venv/bin/python'),str(Path(__file__).with_name('grasp_with_startup.py')),
++    argv=[str(project/'.venv/bin/python'),str(Path(__file__).with_name('grasp_with_startup.py')),
+             '--project',str(project),'--script',str(project/'examples/piper_samples'/script),
+             '--execute','--auto-observe','--speed','18','--motion','smooth','--planning-timeout','120','--no-view']
++    if action=='grasp_bottle':
++        # Recipient-specific jobs have a separate placement/wait adapter.
++        argv.extend(['--grasp-generator','graspgenx','--motion-planner','curobo',
++                     '--approach-speed-factor','1.0','--gripper-close-mode','fast'])
++    return argv
+ 
+ 
+ def atomic_json(path,value):
+@@ -67,7 +78,7 @@
+ 
+ def is_action_process(project,args,cwd=None):
+     """Resolve argv paths against /proc/PID/cwd, without opening hardware."""
+-    names={'bottle_pick.py','bag_pick.py','go_zero.py','0','placement_only.py','grasp_with_startup.py'}
++    names={'bottle_pick.py','bag_pick.py','go_zero.py','0','placement_only.py','grasp_with_startup.py','graspgenx-pick'}
+     folder=(Path(project)/'examples/piper_samples').resolve()
+     for arg in args[1:]:
+         script=Path(arg)
+@@ -77,7 +88,8 @@
+             script=Path(cwd)/script
+         if script.resolve().parent==folder or script.resolve() in (
+                 Path(__file__).with_name('placement_only.py').resolve(),
+-                Path(__file__).with_name('grasp_with_startup.py').resolve()):return True
++                Path(__file__).with_name('grasp_with_startup.py').resolve(),
++                (Path(project)/'graspgenx-pick').resolve()):return True
+     return False
+ 
+ 
+@@ -102,6 +114,9 @@
+     def preflight(self,action=None):
+         files=[self.project/'.venv/bin/python',*[self.project/'examples/piper_samples'/n for n in ('bottle_pick.py','bag_pick.py','0')]]
+         checks={'project':self.project.is_dir(),'action_files':all(p.is_file() for p in files)}
++        if action in (None,'grasp_bottle'):
++            entry=self.project/'graspgenx-pick'
++            checks['action_files']=checks['action_files'] and entry.is_file() and os.access(entry,os.X_OK)
+         if action in (None,'grasp_bottle','grasp_bag'):
+             checks['action_files']=checks['action_files'] and all(Path(__file__).with_name(name).is_file()
+                 for name in ('grasp_with_startup.py','can_startup.py'))
+@@ -214,7 +229,8 @@
+                 config=build_config(self.project,self.store,job['job_id'],job['action'],job['placement'])
+                 argv=[*argv,'--config',str(config)];job['placement_config_file']=str(config)
+             phase='placing_only' if job['action']=='place_only_home' else 'observing'
+-            job.update(state='running',phase=phase);self.persist()
++            job.update(state='running',phase=phase,execution_argv=list(argv),
++                       execution_cwd=str(self.project));self.persist()
+             await self.emit({'type':'progress','job_id':job['job_id'],'state':'running','phase':phase,
+                             'message':'仅前往放置点并回零，不运行抓取' if phase=='placing_only' else '正在运行已配置的抓取流程'})
+             if job['cancel_requested']:
+--- a/scheduler_runner_as2w_20261019/queue_runner.py
++++ b/scheduler_runner_as2w_20261019/queue_runner.py
+@@ -67,7 +67,7 @@
+                 any(not isinstance(deferred.get(k),str) or not deferred[k] for k in fields) or
+                 deferred['profile_id']!=legacy.placement_reference()['profile_id'] or 'placement' in params):
+             raise legacy.RequestError('INVALID_RECIPIENT','预抓订单、接收狗或标定版本无效')
+-        argv=legacy.action_argv(self.project,action,params)
++        argv=legacy.action_argv(self.project,action,params,deferred=True)
+         signature=fingerprint({'action':action,'params':message['params']})
+         async with self.lock:
+             previous=self.requests.get(request_id)

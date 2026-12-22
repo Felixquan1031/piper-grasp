@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "profile": "贴纸圆柱罐 · 已验证夹爪安装",
+  "camera_serial": "YOUR_CAMERA_SERIAL",
+  "calibration_sha256": "e77fe7ec14b7022166cab66d6d4eb05e27f6f7f0b9f889572cbddf9fba3927e1",
+  "radius_m": 0.024708,
+  "tcp_reference_m": [
+    0,
+    0.0027,
+    0.12
+  ],
+  "gripper_offset_m": [
+    0,
+    0.0027,
+    0
+  ],
+  "minimum_depth_m": 0.05,
+  "target_bounds_m": [
+    [
+      0.395,
+      0.47
+    ],
+    [
+      -0.005,
+      0.06
+    ],
+    [
+      0.14,
+      0.18
+    ]
+  ],
+  "joint_bounds_deg": [
+    [
+      -5,
+      10
+    ],
+    [
+      0,
+      76
+    ],
+    [
+      -53,
+      0
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      -32,
+      -10
+    ],
+    [
+      -6,
+      0
+    ]
+  ],
+  "max_approach_steps": 80,
+  "max_total_joint_travel_deg": 35,
+  "recognition_valid_seconds": 60,
+  "opening_feedback_range_mm": [
+    84,
+    86
+  ]
+}

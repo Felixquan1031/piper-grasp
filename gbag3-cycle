@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+exec "$project_dir/tools/gbag3_pick_place/run.sh" "$@"

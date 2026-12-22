@@ -1,0 +1,13 @@
+.venv/
+.vision-venv/
+.venv-act/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.piper-ui.lock
+Log/
+data/
+results/
+runtime/
+assets/vision_models/*/model.safetensors

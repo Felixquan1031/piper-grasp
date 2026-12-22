@@ -1,0 +1,13 @@
+[Unit]
+Description=Prewarmed Fast cuRobo planner for Eye in hand
+
+[Service]
+Type=simple
+ExecStart="/home/user/Eye in hand/.venv/bin/python" "/home/user/Eye in hand/scripts/curobo_service.py" --lab /home/user/piper-curobo-fast-ab --name curobo_fast
+ExecStartPost="/home/user/Eye in hand/.venv/bin/python" "/home/user/Eye in hand/scripts/prewarm_curobo.py" --lab /home/user/piper-curobo-fast-ab --name curobo_fast --existing
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target

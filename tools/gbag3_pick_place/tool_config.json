@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "planning_timeout_s": 120,
+  "no_planning_timeout": true,
+  "experimental_handle_base_contact": true,
+  "auto_enable_arm": true,
+  "task_config": "../../examples/piper_samples/gbag3_config.json",
+  "headless": true
+}

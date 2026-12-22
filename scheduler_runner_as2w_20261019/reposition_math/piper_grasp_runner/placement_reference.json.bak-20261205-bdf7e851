@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "model": {
+    "schema_version": 1,
+    "kind": "planar_station_with_local_taught_corrections_v2",
+    "status": "new_four_point_static_validated_for_explicit_requests",
+    "sample_ids": [
+      "1b96a6dc-53e2-4f48-9453-44f0585d4d79",
+      "122a27c8-3e5a-483a-8751-1987f42a81d8",
+      "edb8a161-42e1-4460-865e-68c4176d970f",
+      "b58e5af9-4466-4d50-a37f-65d4aab563e8"
+    ],
+    "robot_device_id": "as2w",
+    "robot_frame_id": "as2w_map",
+    "robot_boot_id": "0090c8cb-d03d-4516-8a3d-c42ca2bd3725",
+    "arm_hostname": "workstation",
+    "arm_kinematic_model": {
+      "kind": "piper_dh_zero_offsets_v1",
+      "dh_is_offset": 0,
+      "joint_zero_offsets_deg": [
+        0.0,
+        20.580206435205547,
+        -4.2776497525485455,
+        -1.1046499781670442,
+        23.962094560816688,
+        0.0
+      ],
+      "offset_application": "q_model_deg = q_feedback_deg + joint_zero_offsets_deg",
+      "controller_zero_modified": false
+    },
+    "arm_calibration_sha256": "e77fe7ec14b7022166cab66d6d4eb05e27f6f7f0b9f889572cbddf9fba3927e1",
+    "arm_model_source_sha256": "28637861904affcdf4953fbba891879b1322245851510d9c4e362987b46799a7",
+    "bottle_tcp_offset_in_flange_m": [
+      0.0,
+      0.0027,
+      0.12
+    ],
+    "planar_fit": {
+      "rotation_rad": -0.0,
+      "rotation_deg": -0.0,
+      "rotation_source": "operator-confirmed map-zero forward reference",
+      "R_arm_map_xy": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "t_arm_map_xy_m": [
+        -3.6319923487763877,
+        4.632279541063631
+      ],
+      "tcp_offset_in_robot_reference_xy_m": [
+        -0.02862447277869562,
+        0.032293785368836286
+      ],
+      "predicted_tcp_xy_m": [
+        [
+          0.09032430197205776,
+          0.6204391775037059
+        ],
+        [
+          0.15906606932971595,
+          0.47239288419000103
+        ],
+        [
+          -0.0890466474211839,
+          0.5590389042517363
+        ],
+        [
+          -0.29721323542501904,
+          0.546142605263883
+        ]
+      ],
+      "xy_fit_residuals_m": [
+        0.014979223815139256,
+        0.014754601970330839,
+        0.018427332315079786,
+        0.023761058244564922
+      ],
+      "xy_fit_rms_m": 0.018345502790595002,
+      "linear_parameter_rank": 4,
+      "linear_condition": 20.525802039596268
+    },
+    "nominal_tcp_height_in_arm_base_m": -0.10561003059613458,
+    "orientation_by_robot_heading": {
+      "headings_rad": [
+        0.1805344455982999,
+        0.2459192786688212,
+        0.3224376261024489,
+        0.44233336220524516
+      ],
+      "flange_rotations": [
+        [
+          [
+            0.26258154781175497,
+            -0.9573900322965802,
+            0.1202300162519169
+          ],
+          [
+            -0.9506333640546278,
+            -0.23532561210332675,
+            0.20228213819904098
+          ],
+          [
+            -0.16536970065572595,
+            -0.16741022175287787,
+            -0.9719190705803071
+          ]
+        ],
+        [
+          [
+            0.020429309824089956,
+            -0.9855582798937534,
+            0.16809973299496087
+          ],
+          [
+            -0.8882030144372576,
+            0.05929866151400859,
+            0.45560846555701245
+          ],
+          [
+            -0.4589967847868651,
+            -0.1586144560735648,
+            -0.874164404377007
+          ]
+        ],
+        [
+          [
+            0.5778207956729576,
+            -0.8102162211963834,
+            -0.09835040924227634
+          ],
+          [
+            -0.7011316334998879,
+            -0.5544472914451664,
+            0.44833317244533394
+          ],
+          [
+            -0.41777692683254886,
+            -0.19009964734152443,
+            -0.888439397757089
+          ]
+        ],
+        [
+          [
+            -0.1570433029362917,
+            -0.9746922699140776,
+            0.1590986485568088
+          ],
+          [
+            -0.9769587029778303,
+            0.17689940954947606,
+            0.11940808840661771
+          ],
+          [
+            -0.1445305977249662,
+            -0.13668056873890155,
+            -0.9800149633809039
+          ]
+        ]
+      ]
+    },
+    "taught_robot_xy_m": [
+      [
+        3.757941784904905,
+        -4.036193984063682
+      ],
+      [
+        3.8307512739489495,
+        -4.176819648645488
+      ],
+      [
+        3.5769034877193624,
+        -4.0998699019266684
+      ],
+      [
+        3.372161685625794,
+        -4.107695978112757
+      ]
+    ],
+    "taught_robot_headings_rad": [
+      0.2459192786688212,
+      0.44233336220524516,
+      0.1805344455982999,
+      0.3224376261024489
+    ],
+    "taught_joint_deg": [
+      [
+        85.095,
+        153.752,
+        -154.16,
+        -8.373,
+        27.349,
+        0.385
+      ],
+      [
+        72.573,
+        132.734,
+        -104.556,
+        -8.961,
+        17.636,
+        -0.702
+      ],
+      [
+        100.301,
+        144.819,
+        -134.714,
+        -9.314,
+        34.704,
+        0.331
+      ],
+      [
+        123.76,
+        149.63,
+        -143.45,
+        -12.0,
+        23.619,
+        3.6425
+      ]
+    ],
+    "fit_diagnostics": {
+      "training_count": 4,
+      "independent_validation_count": 0,
+      "global_xy_fit_rms_m": 0.018345502790595002,
+      "global_xyz_residuals_m": [
+        0.022934048373176964,
+        0.024293871557382083,
+        0.018915412482691903,
+        0.024557352852359795
+      ],
+      "global_xyz_fit_rms_m": 0.022787162935167464,
+      "tcp_height_span_m": 0.03666654693104904,
+      "local_interpolation_training_residual_is_not_field_accuracy": true,
+      "local_correction_is_not_a_rigid_3d_extrinsic_calibration": true,
+      "heading_span_deg": 14.999973002675363,
+      "leave_one_teaching_out_global_fit": [
+        {
+          "point": 1,
+          "held_out_global_xy_error_m": 0.022071199812089867
+        },
+        {
+          "point": 2,
+          "held_out_global_xy_error_m": 0.07379551387953469
+        },
+        {
+          "point": 3,
+          "held_out_global_xy_error_m": 0.047490509237321364
+        },
+        {
+          "point": 4,
+          "held_out_global_xy_error_m": 0.032400165269513
+        }
+      ],
+      "leave_one_out_is_not_independent_field_validation": true
+    },
+    "assumptions": {
+      "map_and_arm_horizontal_planes_are_parallel": true,
+      "receiving_point_fixed_in_robot_reference": true,
+      "standing_height_and_bottle_grip_match_teaching": true,
+      "arm_base_and_map_reference_unchanged": true
+    },
+    "scope": {
+      "preview_region": "inside the four taught positions triangulated with the interior taught point",
+      "posture": "standing",
+      "heading_range_rad": [
+        0.1805344455982999,
+        0.44233336220524516
+      ],
+      "allow_extrapolation": false,
+      "map_height_to_arm_height_calibrated": false,
+      "full_3d_extrinsics_calibrated": false,
+      "height_reference": "piecewise interpolation of taught bottle TCP heights; never map localization Z"
+    },
+    "automatic_release_enabled": false,
+    "field_accuracy_validated": false,
+    "transport_path_validated": false,
+    "websocket_integration_enabled": true,
+    "motion_commands_sent": false,
+    "heading_reference": {
+      "file": "../../physical-context.json",
+      "sha256": "7bb3c79b54d1268c5dd40b03b59f5cddbb9ce6af9c831cc19e2f486693a12df2",
+      "user_confirmed_map_reference": true,
+      "arm_forward_map_yaw_deg": 0.0,
+      "independently_measured": false,
+      "joint_zero_or_motor_configuration_modified": false
+    },
+    "taught_tcp_in_arm_base_m": [
+      [
+        0.07858803730592882,
+        0.629747090147828,
+        -0.08824358511413724
+      ],
+      [
+        0.17283079538755552,
+        0.4777061313944442,
+        -0.12491013204518628
+      ],
+      [
+        -0.07076252026854944,
+        0.5567460303963576,
+        -0.10987925220434291
+      ],
+      [
+        -0.3175258239693627,
+        0.5338143192706962,
+        -0.09940715302087187
+      ]
+    ],
+    "taught_residuals_arm_xyz_m": [
+      [
+        -0.01173626466612894,
+        0.009307912644122118,
+        0.01736644548199734
+      ],
+      [
+        0.013764726057839571,
+        0.00531324720444315,
+        -0.0193001014490517
+      ],
+      [
+        0.018284127152634458,
+        -0.0022928738553786854,
+        -0.0042692216082083345
+      ],
+      [
+        -0.020312588544343646,
+        -0.012328285993186805,
+        0.006202877575262708
+      ]
+    ],
+    "region_triangles": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ],
+    "solved_at": "2026-10-22T20:04:57.680933+08:00",
+    "local_correction": {
+      "kind": "barycentric_taught_tcp_residual_v1",
+      "reason": "The new center teach differs from the constant-height global model; retain each actual taught TCP",
+      "outside_region": "nearest-boundary correction only; actual robot XY still enters the planar equation",
+      "independent_validation_count": 0,
+      "field_accuracy_validated": false
+    },
+    "calibration_session_id": "86decd91-d44b-4582-8bd2-3ba748c404e0",
+    "source_files": {
+      "point-001.json": "8efe7b384a32458e3e90b630b1e00cd971d23ed7df2d9c4142aa9114e7d73d28",
+      "point-002.json": "465077d605604509e5bccb5f51b393f045035c5af149539aa94f0dd239bd4ac5",
+      "point-003.json": "1dfa78c534bcbf9e9d605124a7e47b8455e2bc562ae671967dabe809a2d32395",
+      "point-004.json": "fd08410c48f0a946c82b2d11954384b862b2de18fba63783344ee72f75b472fc"
+    },
+    "receiver_context_file": "../../physical-context.json",
+    "receiver_context_sha256": "7bb3c79b54d1268c5dd40b03b59f5cddbb9ce6af9c831cc19e2f486693a12df2",
+    "basket_inner_dimensions_m": [
+      0.42,
+      0.28
+    ],
+    "basket_height_m": 0.175,
+    "basket_height_basis": "not separately confirmed",
+    "basket_numeric_inner_region_calibrated": false,
+    "preserved_physical_context_hashes": {
+      "physical-context.json": "7bb3c79b54d1268c5dd40b03b59f5cddbb9ce6af9c831cc19e2f486693a12df2",
+      "placement-policy.json": "8cf42d244982b567e31ed42a91975ccbec4834df427824edef602b23e94a4c23",
+      "bag-placement-policy.json": "a79e034cfca6f1d7fa9fa276ebec2d845897b5fcba53554c90c0808d2d85a8c0",
+      "basket-center-confirmation.json": "28f345998e35c4a3443c49cae7ded14ab8cda189ca342c4fac070e96d8f934d5",
+      "basket-orientation-context.json": "2a722c7e9859328b31274090872778ff6a62fcb2624fa889cf1a36e485cd12e0"
+    },
+    "old_samples_used": false,
+    "calibration_valid": true,
+    "unconstrained_comparison": {
+      "rotation_deg": 3.371032536529579,
+      "xy_fit_rms_m": 0.01518360466940896,
+      "used": false,
+      "reason": "Retain the unchanged operator-confirmed map-zero arm heading"
+    },
+    "ik_preview_file": "four-point-static-validation.json",
+    "ik_preview_all_sampled_targets_solved": true
+  },
+  "basket_long_axis_in_robot_deg": 89.96749263778867,
+  "bag_height_offset_m": 0.25,
+  "field_accuracy_validated": false,
+  "calibration_valid": true,
+  "calibration_status": "READY_STATIC_VALIDATED",
+  "calibration_blocker": null,
+  "old_samples_valid": false,
+  "retired_profile_id": "475e0dabd442a00c22a3ddf669dafc1b6cc98f229f12a0bcd9ae8026835be392",
+  "retired_sample_ids": [
+    "d5039f11-bebf-4bb9-8fdf-10063bd88e78",
+    "ecb7bb01-848f-4850-85a7-007194e7580f",
+    "c7df3189-6f41-4463-b693-8c8f3bae0ff2",
+    "f9a8dd4e-2c89-4a28-9c8e-9cc6d7df132f"
+  ],
+  "revoked_profile_ids": [
+    "475e0dabd442a00c22a3ddf669dafc1b6cc98f229f12a0bcd9ae8026835be392",
+    "9fb80b65978785fac8ba281d4db37a5b4c457667ffd4d1a5e1da8f56224232c5"
+  ],
+  "new_calibration_session_id": "86decd91-d44b-4582-8bd2-3ba748c404e0",
+  "new_samples_recorded": 4,
+  "new_samples_required": 4,
+  "new_sample_ids": [
+    "1b96a6dc-53e2-4f48-9453-44f0585d4d79",
+    "122a27c8-3e5a-483a-8751-1987f42a81d8",
+    "edb8a161-42e1-4460-865e-68c4176d970f",
+    "b58e5af9-4466-4d50-a37f-65d4aab563e8"
+  ],
+  "kinematics_snapshot_dir": "runtime/piper-recalibration-20261022-193353",
+  "placement_policy": {
+    "inner_length_m": 0.42,
+    "inner_width_m": 0.28,
+    "envelope_radius_m": 0.05,
+    "envelope_measurement_confirmed": false,
+    "edge_margin_m": 0.02,
+    "basket_long_axis_in_robot_deg": null,
+    "max_offset_m": 0.06,
+    "offset_step_m": 0.01,
+    "inward_angle_candidates_deg": [
+      0,
+      -20,
+      20,
+      -40,
+      40,
+      -60,
+      60,
+      -80,
+      80
+    ],
+    "hard_joint_margin_deg": 3.0,
+    "near_limit_warning_deg": 12.0,
+    "minimum_offset_improvement_deg": 1.0,
+    "max_ik_seeds": 4
+  },
+  "source_sha256": {
+    "sessions/piper-recalibration-20261022-193353/point-001.json": "8efe7b384a32458e3e90b630b1e00cd971d23ed7df2d9c4142aa9114e7d73d28",
+    "sessions/piper-recalibration-20261022-193353/point-002.json": "465077d605604509e5bccb5f51b393f045035c5af149539aa94f0dd239bd4ac5",
+    "sessions/piper-recalibration-20261022-193353/point-003.json": "1dfa78c534bcbf9e9d605124a7e47b8455e2bc562ae671967dabe809a2d32395",
+    "sessions/piper-recalibration-20261022-193353/point-004.json": "fd08410c48f0a946c82b2d11954384b862b2de18fba63783344ee72f75b472fc",
+    "physical-context.json": "7bb3c79b54d1268c5dd40b03b59f5cddbb9ce6af9c831cc19e2f486693a12df2",
+    "placement-policy.json": "8cf42d244982b567e31ed42a91975ccbec4834df427824edef602b23e94a4c23",
+    "bag-placement-policy.json": "a79e034cfca6f1d7fa9fa276ebec2d845897b5fcba53554c90c0808d2d85a8c0",
+    "basket-center-confirmation.json": "28f345998e35c4a3443c49cae7ded14ab8cda189ca342c4fac070e96d8f934d5",
+    "basket-orientation-context.json": "2a722c7e9859328b31274090872778ff6a62fcb2624fa889cf1a36e485cd12e0"
+  },
+  "automatic_release_enabled": false,
+  "motion_on_profile_load": false,
+  "activation": "explicit_new_grasp_or_pickup_request_only",
+  "profile_id": "bdf7e851d8219af01b0aa7565f400e10e4b8411c0fed7b4ee36886a539cf20c8",
+  "active_profile_id": "bdf7e851d8219af01b0aa7565f400e10e4b8411c0fed7b4ee36886a539cf20c8"
+}
